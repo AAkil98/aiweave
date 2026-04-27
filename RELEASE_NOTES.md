@@ -1,10 +1,15 @@
-# madakit 1.0.0 Released
+# aiweave 1.0.0 Released
 
-**March 12, 2026** — We're excited to announce the first stable release of madakit, a composable AI client library for Python.
+**April 27, 2026** — We're excited to announce the first stable release of aiweave, a composable AI client library for Python.
 
-## What is madakit?
+> **Note:** aiweave 1.0.0 is the renamed continuation of `madakit==1.0.0`, originally
+> released March 12, 2026, by the now-deleted `Madahub-dev` organization. The codebase
+> and public API are unchanged — only the package name and home have moved. See
+> [CHANGELOG.md](CHANGELOG.md) for migration details.
 
-madakit provides a unified interface for working with AI providers — whether you're using OpenAI, Anthropic, local models via Ollama, or running inference with Transformers. It's designed to be:
+## What is aiweave?
+
+aiweave provides a unified interface for working with AI providers — whether you're using OpenAI, Anthropic, local models via Ollama, or running inference with Transformers. It's designed to be:
 
 - **Composable** — stack middleware like LEGO bricks
 - **Provider-agnostic** — one interface for 21 providers
@@ -52,9 +57,9 @@ Drop-in integrations for:
 ## Quick Example
 
 ```python
-from madakit import AgentRequest
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.middleware import RetryMiddleware, CachingMiddleware
+from aiweave import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.middleware import RetryMiddleware, CachingMiddleware
 
 # Create provider
 provider = OpenAIClient(api_key="sk-...")
@@ -78,34 +83,34 @@ print(response.content)
 
 ```bash
 # Core library (zero dependencies)
-pip install madakit
+pip install aiweave
 
 # With cloud providers
-pip install madakit[cloud]
+pip install aiweave[cloud]
 
 # With local server providers
-pip install madakit[local]
+pip install aiweave[local]
 
 # With native providers (Transformers, llama.cpp)
-pip install madakit[native]
+pip install aiweave[native]
 
 # Everything
-pip install madakit[all]
+pip install aiweave[all]
 ```
 
 ## Documentation
 
 Comprehensive documentation is available:
 
-- **[Architecture Guide](https://madakit.readthedocs.io/en/latest/architecture/)** — layer design, ABC contract, design patterns
-- **[User Guide](https://madakit.readthedocs.io/en/latest/user-guide/)** — installation, provider selection, middleware configuration
-- **[API Reference](https://madakit.readthedocs.io/en/latest/api-reference/)** — complete API documentation
-- **[Tutorial](https://madakit.readthedocs.io/en/latest/tutorial/)** — quickstart, recipes, advanced patterns
-- **[Extension Guide](https://madakit.readthedocs.io/en/latest/extension-guide/)** — building custom providers and middleware
+- **[Architecture Guide](https://aiweave.readthedocs.io/en/latest/architecture/)** — layer design, ABC contract, design patterns
+- **[User Guide](https://aiweave.readthedocs.io/en/latest/user-guide/)** — installation, provider selection, middleware configuration
+- **[API Reference](https://aiweave.readthedocs.io/en/latest/api-reference/)** — complete API documentation
+- **[Tutorial](https://aiweave.readthedocs.io/en/latest/tutorial/)** — quickstart, recipes, advanced patterns
+- **[Extension Guide](https://aiweave.readthedocs.io/en/latest/extension-guide/)** — building custom providers and middleware
 
 ## Architecture
 
-madakit is built on three core principles:
+aiweave is built on three core principles:
 
 1. **Zero core dependencies** — types, errors, base client, and all middleware use only Python's standard library
 2. **Provider agnostic** — middleware operates through the ABC contract only, never coupled to specific providers
@@ -137,7 +142,7 @@ madakit is built on three core principles:
 
 ## Testing
 
-madakit has been thoroughly tested with:
+aiweave has been thoroughly tested with:
 
 - **2,100+ tests** — comprehensive coverage across all components
 - **Type safety** — mypy strict mode for all library code
@@ -155,24 +160,24 @@ This v1.0.0 release represents a stable foundation. Future plans include:
 
 ## Get Involved
 
-madakit is open source and we welcome contributions!
+aiweave is open source and we welcome contributions!
 
-- **GitHub:** [Madahub-dev/madakit](https://github.com/Madahub-dev/madakit)
-- **Issues:** [Report bugs or request features](https://github.com/Madahub-dev/madakit/issues)
-- **Contributing:** [Contribution guidelines](https://github.com/Madahub-dev/madakit/blob/main/CONTRIBUTING.md)
+- **GitHub:** [AAkil98/aiweave](https://github.com/AAkil98/aiweave)
+- **Issues:** [Report bugs or request features](https://github.com/AAkil98/aiweave/issues)
+- **Contributing:** [Contribution guidelines](https://github.com/AAkil98/aiweave/blob/main/CONTRIBUTING.md)
 
 ## Acknowledgments
 
-Special thanks to the Python community and the open source projects that inspire madakit's design: LangChain, LlamaIndex, httpx, and the entire asyncio ecosystem.
+Special thanks to the Python community and the open source projects that inspire aiweave's design: LangChain, LlamaIndex, httpx, and the entire asyncio ecosystem.
 
 ## License
 
-madakit is licensed under the [MIT License](https://github.com/Madahub-dev/madakit/blob/main/LICENSE).
+aiweave is licensed under the [MIT License](https://github.com/AAkil98/aiweave/blob/main/LICENSE).
 
 ---
 
-**Install now:** `pip install madakit`
+**Install now:** `pip install aiweave`
 
-**Documentation:** [madakit.readthedocs.io](https://madakit.readthedocs.io)
+**Documentation:** [aiweave.readthedocs.io](https://aiweave.readthedocs.io)
 
-**GitHub:** [Madahub-dev/madakit](https://github.com/Madahub-dev/madakit)
+**GitHub:** [AAkil98/aiweave](https://github.com/AAkil98/aiweave)

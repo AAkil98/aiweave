@@ -9,12 +9,12 @@ class TestCoreImports:
     """Verify top-level package exports work with zero external dependencies."""
 
     def test_import_package(self) -> None:
-        import madakit
+        import aiweave
 
-        assert hasattr(madakit, "__all__")
+        assert hasattr(aiweave, "__all__")
 
     def test_all_has_24_names(self) -> None:
-        from madakit import __all__
+        from aiweave import __all__
 
         assert len(__all__) == 24
 
@@ -48,19 +48,19 @@ class TestCoreImports:
         ],
     )
     def test_public_name_importable(self, name: str) -> None:
-        import madakit
+        import aiweave
 
-        assert hasattr(madakit, name)
-        assert name in madakit.__all__
+        assert hasattr(aiweave, name)
+        assert name in aiweave.__all__
 
     def test_base_client_is_abc(self) -> None:
-        from madakit import BaseAgentClient
+        from aiweave import BaseAgentClient
         import abc
 
         assert issubclass(BaseAgentClient, abc.ABC)
 
     def test_error_hierarchy(self) -> None:
-        from madakit import (
+        from aiweave import (
             AgentError,
             ProviderError,
             MiddlewareError,
@@ -74,7 +74,7 @@ class TestCoreImports:
         assert issubclass(RetryExhaustedError, MiddlewareError)
 
     def test_middleware_are_base_clients(self) -> None:
-        from madakit import (
+        from aiweave import (
             BaseAgentClient,
             ABTestMiddleware,
             BatchingMiddleware,
@@ -113,21 +113,21 @@ class TestProviderImportIsolation:
     """Verify provider subpackages don't fail on import of the module itself."""
 
     def test_providers_package_imports(self) -> None:
-        import madakit.providers
+        import aiweave.providers
 
-        assert madakit.providers is not None
+        assert aiweave.providers is not None
 
     def test_cloud_package_imports(self) -> None:
-        import madakit.providers.cloud
+        import aiweave.providers.cloud
 
-        assert madakit.providers.cloud is not None
+        assert aiweave.providers.cloud is not None
 
     def test_local_server_package_imports(self) -> None:
-        import madakit.providers.local_server
+        import aiweave.providers.local_server
 
-        assert madakit.providers.local_server is not None
+        assert aiweave.providers.local_server is not None
 
     def test_native_package_imports(self) -> None:
-        import madakit.providers.native
+        import aiweave.providers.native
 
-        assert madakit.providers.native is not None
+        assert aiweave.providers.native is not None

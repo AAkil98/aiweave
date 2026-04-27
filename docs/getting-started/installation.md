@@ -10,7 +10,7 @@
 ### Core Library (Zero Dependencies)
 
 ```bash
-pip install madakit
+pip install aiweave
 ```
 
 The core library includes:
@@ -24,7 +24,7 @@ The core library includes:
 ### With Cloud Providers
 
 ```bash
-pip install madakit[cloud]
+pip install aiweave[cloud]
 ```
 
 Installs `httpx>=0.27` for cloud API access. Includes providers:
@@ -33,7 +33,7 @@ Installs `httpx>=0.27` for cloud API access. Includes providers:
 ### With Local Server Providers
 
 ```bash
-pip install madakit[local]
+pip install aiweave[local]
 ```
 
 Installs `httpx>=0.27` for local server HTTP access. Includes providers:
@@ -42,7 +42,7 @@ Installs `httpx>=0.27` for local server HTTP access. Includes providers:
 ### With Native Providers
 
 ```bash
-pip install madakit[native]
+pip install aiweave[native]
 ```
 
 Installs:
@@ -52,7 +52,7 @@ Installs:
 ### With Metrics Support
 
 ```bash
-pip install madakit[metrics]
+pip install aiweave[metrics]
 ```
 
 Installs `prometheus-client>=0.20` for metrics middleware.
@@ -60,7 +60,7 @@ Installs `prometheus-client>=0.20` for metrics middleware.
 ### Everything
 
 ```bash
-pip install madakit[all]
+pip install aiweave[all]
 ```
 
 Installs all optional dependencies (cloud, local, native, metrics, config).
@@ -69,8 +69,8 @@ Installs all optional dependencies (cloud, local, native, metrics, config).
 
 ```bash
 # Clone repository
-git clone https://github.com/Madahub-dev/madakit.git
-cd madakit
+git clone https://github.com/AAkil98/aiweave.git
+cd aiweave
 
 # Create virtual environment
 python -m venv venv
@@ -89,12 +89,12 @@ The `dev` extra includes:
 ## Verify Installation
 
 ```python
-import madakit
+import aiweave
 
-print(madakit.__version__)  # Should print version number
+print(aiweave.__version__)  # Should print version number
 
 # Test import
-from madakit import AgentRequest, BaseAgentClient
+from aiweave import AgentRequest, BaseAgentClient
 ```
 
 ## Optional Dependencies by Use Case

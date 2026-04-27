@@ -12,12 +12,12 @@ from pathlib import Path
 
 import pytest
 
-from madakit.config._schema import (
+from aiweave.config._schema import (
     MiddlewareConfig,
     ProviderConfig,
     StackConfig,
 )
-from madakit.config.loader import ConfigError, ConfigLoader
+from aiweave.config.loader import ConfigError, ConfigLoader
 
 
 class TestModuleExports:
@@ -25,14 +25,14 @@ class TestModuleExports:
 
     def test_all_exports(self) -> None:
         """__all__ contains loader classes."""
-        from madakit.config import loader
+        from aiweave.config import loader
 
         assert set(loader.__all__) == {"ConfigLoader", "ConfigError"}
 
     def test_loader_importable(self) -> None:
         """Loader classes importable from config module."""
-        from madakit.config import ConfigError as CE
-        from madakit.config import ConfigLoader as CL
+        from aiweave.config import ConfigError as CE
+        from aiweave.config import ConfigLoader as CL
 
         assert CL is not None
         assert CE is not None
@@ -439,7 +439,7 @@ class TestStackBuilder:
         # Should not raise (but will fail without httpx installed)
         try:
             client = ConfigLoader.build_stack(config)
-            from madakit.providers.cloud.openai import OpenAIClient
+            from aiweave.providers.cloud.openai import OpenAIClient
             assert isinstance(client, OpenAIClient)
         except ImportError:
             pytest.skip("httpx not installed")
@@ -455,7 +455,7 @@ class TestStackBuilder:
 
         try:
             client = ConfigLoader.build_stack(config)
-            from madakit.middleware.retry import RetryMiddleware
+            from aiweave.middleware.retry import RetryMiddleware
             assert isinstance(client, RetryMiddleware)
         except ImportError:
             pytest.skip("httpx not installed")
@@ -472,7 +472,7 @@ class TestStackBuilder:
 
         try:
             client = ConfigLoader.build_stack(config)
-            from madakit.middleware.retry import RetryMiddleware
+            from aiweave.middleware.retry import RetryMiddleware
             # Middleware list is reversed, so retry (first in list) becomes innermost,
             # cache (last) becomes outermost, wrapping retry
             # But we reversed again in build_stack, so: provider → cache → retry

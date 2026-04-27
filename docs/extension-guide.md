@@ -1,6 +1,6 @@
 # Extension Guide
 
-Learn how to build custom providers and middleware for **madakit**.
+Learn how to build custom providers and middleware for **aiweave**.
 
 ---
 
@@ -30,8 +30,8 @@ Every provider must:
 ### Example 1: Custom HTTP Provider
 
 ```python
-from madakit.providers._http_base import HttpAgentClient
-from madakit import AgentRequest, AgentResponse
+from aiweave.providers._http_base import HttpAgentClient
+from aiweave import AgentRequest, AgentResponse
 
 class CustomCloudClient(HttpAgentClient):
     """Client for a custom cloud API."""
@@ -100,7 +100,7 @@ response = await client.send_request(request)
 
 ```python
 from typing import AsyncIterator
-from madakit import StreamChunk
+from aiweave import StreamChunk
 
 class CustomStreamingClient(HttpAgentClient):
     """Provider with SSE streaming support."""
@@ -246,16 +246,16 @@ class CustomNativeClient(BaseAgentClient):
 
 ```bash
 # Generate provider boilerplate
-python -m madakit.cli.scaffold provider MyCustomProvider --output my_provider.py
+python -m aiweave.cli.scaffold provider MyCustomProvider --output my_provider.py
 
 # Generate test template
-python -m madakit.cli.scaffold test MyCustomProvider --output test_my_provider.py
+python -m aiweave.cli.scaffold test MyCustomProvider --output test_my_provider.py
 ```
 
 **Generated `my_provider.py`:**
 ```python
-from madakit.providers._http_base import HttpAgentClient
-from madakit import AgentRequest, AgentResponse
+from aiweave.providers._http_base import HttpAgentClient
+from aiweave import AgentRequest, AgentResponse
 
 class MyCustomProvider(HttpAgentClient):
     """Custom provider implementation."""
@@ -506,10 +506,10 @@ class RequestCounterMiddleware(BaseAgentClient):
 
 ```bash
 # Generate middleware boilerplate
-python -m madakit.cli.scaffold middleware MyCustomMiddleware --output my_middleware.py
+python -m aiweave.cli.scaffold middleware MyCustomMiddleware --output my_middleware.py
 
 # Generate test template
-python -m madakit.cli.scaffold test MyCustomMiddleware --output test_my_middleware.py
+python -m aiweave.cli.scaffold test MyCustomMiddleware --output test_my_middleware.py
 ```
 
 ---
@@ -520,7 +520,7 @@ python -m madakit.cli.scaffold test MyCustomMiddleware --output test_my_middlewa
 
 ```python
 import pytest
-from madakit import AgentRequest
+from aiweave import AgentRequest
 
 @pytest.mark.asyncio
 async def test_custom_provider_request():
@@ -564,7 +564,7 @@ async def test_custom_provider_repr():
 ### Testing Middleware
 
 ```python
-from madakit.testing.utils import MockProvider
+from aiweave.testing.utils import MockProvider
 
 @pytest.mark.asyncio
 async def test_logging_middleware():
@@ -659,12 +659,12 @@ async def test_middleware_stacking():
 ### Step 1: Package Structure
 
 ```
-my-madakit-extension/
+my-aiweave-extension/
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
 ├── src/
-│   └── madakit_extension/
+│   └── aiweave_extension/
 │       ├── __init__.py
 │       ├── providers/
 │       │   └── custom.py
@@ -679,11 +679,11 @@ my-madakit-extension/
 
 ```toml
 [project]
-name = "madakit-extension-custom"
+name = "aiweave-extension-custom"
 version = "0.1.0"
-description = "Custom providers and middleware for madakit"
+description = "Custom providers and middleware for aiweave"
 dependencies = [
-    "madakit>=1.0.0",
+    "aiweave>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -700,10 +700,10 @@ build-backend = "hatchling.build"
 ### Step 3: __init__.py
 
 ```python
-"""Custom extensions for madakit."""
+"""Custom extensions for aiweave."""
 
-from madakit_extension.providers.custom import CustomCloudClient
-from madakit_extension.middleware.custom import CustomMiddleware
+from aiweave_extension.providers.custom import CustomCloudClient
+from aiweave_extension.middleware.custom import CustomMiddleware
 
 __all__ = [
     "CustomCloudClient",
@@ -716,20 +716,20 @@ __version__ = "0.1.0"
 ### Step 4: README.md
 
 ````markdown
-# madakit-extension-custom
+# aiweave-extension-custom
 
-Custom providers and middleware for [madakit](https://github.com/yourusername/madakit).
+Custom providers and middleware for [aiweave](https://github.com/yourusername/aiweave).
 
 ## Installation
 
 ```bash
-pip install madakit-extension-custom
+pip install aiweave-extension-custom
 ```
 
 ## Usage
 
 ```python
-from madakit_extension import CustomCloudClient
+from aiweave_extension import CustomCloudClient
 
 client = CustomCloudClient(api_key="...")
 response = await client.send_request(request)
@@ -779,7 +779,7 @@ Use deferred imports for external libraries.
 Full type hints for mypy compliance.
 
 ### 9. **Version Carefully**
-Follow semver, test against madakit versions.
+Follow semver, test against aiweave versions.
 
 ### 10. **Contribute Upstream**
 Consider contributing useful extensions to core library.

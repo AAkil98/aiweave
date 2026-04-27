@@ -1,6 +1,6 @@
 # Architecture Guide
 
-**madakit** is a composable AI client library built on three foundational layers: a universal abstract interface, reusable middleware, and pluggable providers. This architecture enables you to switch between AI providers, stack resilience patterns, and compose sophisticated request pipelines—all with zero core dependencies.
+**aiweave** is a composable AI client library built on three foundational layers: a universal abstract interface, reusable middleware, and pluggable providers. This architecture enables you to switch between AI providers, stack resilience patterns, and compose sophisticated request pipelines—all with zero core dependencies.
 
 ---
 
@@ -373,12 +373,12 @@ class LlamaCppClient(BaseAgentClient):
 ### Example: Cached, Tracked OpenAI Request
 
 ```python
-from madakit import (
+from aiweave import (
     AgentRequest,
     CachingMiddleware,
     TrackingMiddleware,
 )
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.providers.cloud.openai import OpenAIClient
 
 # Build stack
 provider = OpenAIClient(api_key="sk-...")
@@ -500,7 +500,7 @@ class TrackingStats:
 
 ```
 Exception
- └── AgentError (base for all madakit errors)
+ └── AgentError (base for all aiweave errors)
       ├── ProviderError (API failures, network errors)
       │    └── status_code: int | None
       └── MiddlewareError (middleware-specific errors)
@@ -516,7 +516,7 @@ Exception
 
 #### **Retry Transient Errors**
 ```python
-from madakit import RetryMiddleware, ProviderError
+from aiweave import RetryMiddleware, ProviderError
 
 client = RetryMiddleware(
     OpenAIClient(api_key="..."),
@@ -532,7 +532,7 @@ except RetryExhaustedError as e:
 
 #### **Circuit Breaker Fail-Fast**
 ```python
-from madakit import CircuitBreakerMiddleware, CircuitOpenError
+from aiweave import CircuitBreakerMiddleware, CircuitOpenError
 
 client = CircuitBreakerMiddleware(
     OpenAIClient(api_key="..."),
@@ -548,7 +548,7 @@ except CircuitOpenError:
 
 #### **Fallback to Backup**
 ```python
-from madakit import FallbackMiddleware
+from aiweave import FallbackMiddleware
 
 client = FallbackMiddleware(
     primary=OpenAIClient(api_key="..."),
@@ -623,7 +623,7 @@ CostControlMiddleware(
 
 ## Summary
 
-**madakit's architecture enables:**
+**aiweave's architecture enables:**
 
 ✅ **Provider Flexibility** — Switch between OpenAI, Anthropic, llama.cpp without code changes
 ✅ **Resilience** — Retry, circuit breaker, fallback, timeout out of the box

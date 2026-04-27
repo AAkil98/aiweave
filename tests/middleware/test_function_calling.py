@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import pytest
 
-from madakit._errors import MiddlewareError
-from madakit._types import AgentRequest, AgentResponse, StreamChunk
-from madakit.middleware.function_calling import FunctionCallingMiddleware
-from madakit.tools.registry import ToolRegistry
+from aiweave._errors import MiddlewareError
+from aiweave._types import AgentRequest, AgentResponse, StreamChunk
+from aiweave.middleware.function_calling import FunctionCallingMiddleware
+from aiweave.tools.registry import ToolRegistry
 
 from helpers import MockProvider
 
@@ -21,13 +21,13 @@ class TestModuleExports:
 
     def test_all_exports(self) -> None:
         """__all__ contains only FunctionCallingMiddleware."""
-        from madakit.middleware import function_calling
+        from aiweave.middleware import function_calling
 
         assert function_calling.__all__ == ["FunctionCallingMiddleware"]
 
     def test_middleware_importable(self) -> None:
         """FunctionCallingMiddleware can be imported from module."""
-        from madakit.middleware.function_calling import (
+        from aiweave.middleware.function_calling import (
             FunctionCallingMiddleware as FCM,
         )
 

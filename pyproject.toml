@@ -1,7 +1,8 @@
 [project]
-name = "madakit"
+name = "aiweave"
 version = "1.0.0"
 description = "Composable AI client library — cloud, local, and native providers behind one interface"
+readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
@@ -47,8 +48,10 @@ docs = ["mkdocs>=1.5", "mkdocs-material>=9.5", "mkdocs-autorefs>=1.0"]
 all = ["httpx>=0.27", "llama-cpp-python>=0.2", "transformers>=4.40", "torch>=2.0", "prometheus-client>=0.20", "pyyaml>=6.0"]
 
 [project.urls]
-Homepage = "https://madahub.org"
-Repository = "https://github.com/Madahub-dev/madakit"
+Homepage = "https://aiweave.readthedocs.io"
+Repository = "https://github.com/AAkil98/aiweave"
+Issues = "https://github.com/AAkil98/aiweave/issues"
+Changelog = "https://github.com/AAkil98/aiweave/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["setuptools>=68.0"]

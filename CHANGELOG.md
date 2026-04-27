@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to madakit will be documented in this file.
+All notable changes to aiweave will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -80,15 +80,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **WorkflowState**, **Step**, **Workflow** — workflow primitives
 
 #### Framework Integrations (Phase 15)
-- **LangChain** — `MadaKitLLM` wrapper with callback support
-- **LlamaIndex** — `MadaKitLLM` and `MadaKitEmbedding` wrappers
+- **LangChain** — `AIWeaveLLM` wrapper with callback support
+- **LlamaIndex** — `AIWeaveLLM` and `AIWeaveEmbedding` wrappers
 - **FastAPI** — dependency injection and streaming response helpers
 - **Flask** — extension class with streaming support
 
 #### Developer Tools (Phase 16)
 - **Scaffolding CLI** — generate provider, middleware, and test boilerplate
 - **Testing utilities** — enhanced `MockProvider`, assertion helpers, pytest fixtures
-- **Migration tools** — LangChain to madakit migration, config conversion, compatibility checking
+- **Migration tools** — LangChain to aiweave migration, config conversion, compatibility checking
 
 #### Documentation (Phase 17)
 - **Architecture guide** — layer design, ABC contract, design patterns
@@ -105,13 +105,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **pytest suite** — 2,100+ tests with pytest-asyncio
 - **py.typed** — PEP 561 type marker for downstream type checking
 
-### Changed
+### Renamed and Re-homed
 
-#### Breaking Changes
-- **Package renamed** — `mada-modelkit` → `madakit` (shorter, cleaner)
-  - **Install:** `pip install madakit` (was `pip install mada-modelkit`)
-  - **Import:** `from madakit import *` (was `from mada_modelkit import *`)
-  - **Repository:** `github.com/Madahub-dev/madakit` (was `github.com/madahub/mada-modelkit`)
+This release was originally published as `madakit==1.0.0` (2026-03-12) under the
+now-deleted `Madahub-dev` organization. It has been re-homed to
+[`AAkil98/aiweave`](https://github.com/AAkil98/aiweave) and renamed to `aiweave`; the
+codebase and public API are otherwise unchanged. The orphaned `madakit==1.0.0` listing
+on PyPI will not receive further updates.
+
+**Migration from `madakit`:**
+- **Install:** `pip install aiweave` (was `pip install madakit`)
+- **Import:** `from aiweave ...` (was `from madakit ...`)
+- **Classes:** `MadaKitLLM` → `AIWeaveLLM`, `MadaKitEmbedding` → `AIWeaveEmbedding`, `MadaKit` (Flask) → `AIWeave`
+- **Config keys:** `MADAKIT_CLIENT` → `AIWEAVE_CLIENT`, `madakit_client` → `aiweave_client`
 
 ### Fixed
 - **Import tests** — updated for 24 exported names (added BatchingMiddleware, ConsensusMiddleware, StreamAggregationMiddleware)
@@ -135,6 +141,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/Madahub-dev/madakit/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Madahub-dev/madakit/releases/tag/v1.0.0
-[0.1.0]: https://github.com/Madahub-dev/madakit/releases/tag/v0.1.0
+[Unreleased]: https://github.com/AAkil98/aiweave/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/AAkil98/aiweave/releases/tag/v1.0.0
+[0.1.0]: https://github.com/AAkil98/aiweave/releases/tag/v0.1.0

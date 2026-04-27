@@ -1,6 +1,6 @@
-# Contributing to madakit
+# Contributing to aiweave
 
-Thank you for your interest in contributing to madakit! We welcome contributions of all kinds: bug reports, feature requests, documentation improvements, and code contributions.
+Thank you for your interest in contributing to aiweave! We welcome contributions of all kinds: bug reports, feature requests, documentation improvements, and code contributions.
 
 ## Table of Contents
 
@@ -45,12 +45,12 @@ Violations of the Code of Conduct may be reported by contacting the project team
 1. **Fork the repository** on GitHub
 2. **Clone your fork** locally:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/madakit.git
-   cd madakit
+   git clone https://github.com/YOUR_USERNAME/aiweave.git
+   cd aiweave
    ```
 3. **Add upstream remote**:
    ```bash
-   git remote add upstream https://github.com/Madahub-dev/madakit.git
+   git remote add upstream https://github.com/AAkil98/aiweave.git
    ```
 
 ## Development Setup
@@ -94,8 +94,8 @@ mypy src/
 ## Project Structure
 
 ```
-madakit/
-├── src/madakit/           # Library source code
+aiweave/
+├── src/aiweave/           # Library source code
 │   ├── _base.py           # BaseAgentClient ABC
 │   ├── _types.py          # Core types (AgentRequest, AgentResponse, etc.)
 │   ├── _errors.py         # Error hierarchy
@@ -187,7 +187,7 @@ git push origin feature/your-feature-name
 
 ### 5. Open a Pull Request
 
-- Go to the [madakit repository](https://github.com/Madahub-dev/madakit)
+- Go to the [aiweave repository](https://github.com/AAkil98/aiweave)
 - Click "New Pull Request"
 - Select your fork and branch
 - Fill out the PR template with:
@@ -235,7 +235,7 @@ mypy src/
 ### Test Structure
 
 - Tests mirror the `src/` structure in `tests/`
-- One test file per source file (e.g., `src/madakit/middleware/retry.py` → `tests/middleware/test_retry.py`)
+- One test file per source file (e.g., `src/aiweave/middleware/retry.py` → `tests/middleware/test_retry.py`)
 - Test classes group related test methods
 
 ### Test Requirements
@@ -253,7 +253,7 @@ Every contribution must include tests:
 """Tests for FooMiddleware."""
 
 import pytest
-from madakit.middleware.foo import FooMiddleware
+from aiweave.middleware.foo import FooMiddleware
 
 
 class TestModuleExports:
@@ -261,7 +261,7 @@ class TestModuleExports:
 
     def test_foo_middleware_in_all(self) -> None:
         """__all__ contains FooMiddleware."""
-        from madakit.middleware import foo
+        from aiweave.middleware import foo
         assert "FooMiddleware" in foo.__all__
 
 
@@ -293,7 +293,7 @@ pytest
 pytest tests/middleware/test_retry.py
 
 # Run with coverage
-pytest --cov=madakit --cov-report=html
+pytest --cov=aiweave --cov-report=html
 
 # Run specific test
 pytest tests/middleware/test_retry.py::TestRetryMiddleware::test_exponential_backoff
@@ -375,7 +375,7 @@ When adding features:
 When reporting bugs, include:
 1. **Description** — what happened vs. what you expected
 2. **Reproduction** — minimal code to reproduce the issue
-3. **Environment** — Python version, OS, madakit version
+3. **Environment** — Python version, OS, aiweave version
 4. **Traceback** — full error message and stack trace
 
 ### Feature Requests
@@ -389,8 +389,8 @@ When requesting features:
 
 For questions about usage:
 - Check the [documentation](docs/)
-- Search [existing issues](https://github.com/Madahub-dev/madakit/issues)
-- Open a [discussion](https://github.com/Madahub-dev/madakit/discussions)
+- Search [existing issues](https://github.com/AAkil98/aiweave/issues)
+- Open a [discussion](https://github.com/AAkil98/aiweave/discussions)
 
 ## Recognition
 
@@ -401,4 +401,4 @@ Contributors are recognized in:
 
 ---
 
-Thank you for contributing to madakit! Your efforts help make AI development more composable and accessible for everyone.
+Thank you for contributing to aiweave! Your efforts help make AI development more composable and accessible for everyone.

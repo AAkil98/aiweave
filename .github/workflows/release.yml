@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/madakit
+      url: https://pypi.org/p/aiweave
 
     steps:
       - name: Download artifacts
@@ -98,7 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/p/madakit
+      url: https://test.pypi.org/p/aiweave
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && contains(github.ref, 'rc')
 
     steps:

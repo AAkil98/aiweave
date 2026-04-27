@@ -1,6 +1,6 @@
 # Providers
 
-madakit supports 21 AI providers across three categories: cloud, local server, and native.
+aiweave supports 21 AI providers across three categories: cloud, local server, and native.
 
 ## Cloud Providers
 
@@ -22,8 +22,8 @@ Cloud providers connect to external APIs over HTTPS.
 ### Example
 
 ```python
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.providers.cloud.anthropic import AnthropicClient
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.providers.cloud.anthropic import AnthropicClient
 
 openai = OpenAIClient(api_key="sk-...")
 anthropic = AnthropicClient(api_key="sk-ant-...")
@@ -46,8 +46,8 @@ Local server providers connect to inference servers running on localhost or your
 ### Example
 
 ```python
-from madakit.providers.local_server.ollama import OllamaClient
-from madakit.providers.local_server.vllm import VLLMClient
+from aiweave.providers.local_server.ollama import OllamaClient
+from aiweave.providers.local_server.vllm import VLLMClient
 
 ollama = OllamaClient(model="llama3.1")
 vllm = VLLMClient(model="meta-llama/Llama-3.1-70B", base_url="http://localhost:8000")
@@ -65,8 +65,8 @@ Native providers run inference in-process using Python libraries.
 ### Example
 
 ```python
-from madakit.providers.native.transformers import TransformersClient
-from madakit.providers.native.llamacpp import LlamaCppClient
+from aiweave.providers.native.transformers import TransformersClient
+from aiweave.providers.native.llamacpp import LlamaCppClient
 
 # Transformers
 transformers = TransformersClient(

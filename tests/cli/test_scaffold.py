@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from madakit.cli.scaffold import (
+from aiweave.cli.scaffold import (
     scaffold_provider,
     scaffold_middleware,
     scaffold_test,

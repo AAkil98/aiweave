@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from madakit.providers.cloud.fireworks import FireworksClient
+from aiweave.providers.cloud.fireworks import FireworksClient
 
 
 class TestFireworksClient:

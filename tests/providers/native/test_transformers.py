@@ -25,10 +25,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from madakit._base import BaseAgentClient
-from madakit._errors import ProviderError
-from madakit._types import AgentRequest, AgentResponse
-from madakit.providers.native.transformers import TransformersClient
+from aiweave._base import BaseAgentClient
+from aiweave._errors import ProviderError
+from aiweave._types import AgentRequest, AgentResponse
+from aiweave.providers.native.transformers import TransformersClient
 
 
 # ---------------------------------------------------------------------------
@@ -41,13 +41,13 @@ class TestModuleExports:
 
     def test_transformers_client_in_all(self) -> None:
         """TransformersClient is listed in __all__."""
-        from madakit.providers.native import transformers
+        from aiweave.providers.native import transformers
 
         assert "TransformersClient" in transformers.__all__
 
     def test_transformers_client_importable(self) -> None:
         """TransformersClient can be imported directly from its module."""
-        from madakit.providers.native.transformers import (
+        from aiweave.providers.native.transformers import (
             TransformersClient as TC,
         )
 
@@ -59,7 +59,7 @@ class TestModuleExports:
 
     def test_transformers_client_is_not_subclass_of_http_client(self) -> None:
         """TransformersClient does NOT inherit from HttpAgentClient (no HTTP)."""
-        from madakit.providers._http_base import HttpAgentClient
+        from aiweave.providers._http_base import HttpAgentClient
 
         assert not issubclass(TransformersClient, HttpAgentClient)
 
@@ -182,7 +182,7 @@ class TestRepr:
         """transformers is not imported when transformers.py is imported."""
         import sys
 
-        import madakit.providers.native.transformers  # noqa: F401
+        import aiweave.providers.native.transformers  # noqa: F401
 
         assert "transformers" not in sys.modules
 
@@ -644,7 +644,7 @@ class TestIntegration:
     @pytest.mark.asyncio
     async def test_stacked_with_retry_middleware(self) -> None:
         """TransformersClient works correctly when wrapped with RetryMiddleware."""
-        from madakit.middleware.retry import RetryMiddleware
+        from aiweave.middleware.retry import RetryMiddleware
 
         mock_model, mock_tok = MagicMock(), MagicMock()
         with patch.object(

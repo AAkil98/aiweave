@@ -1,6 +1,6 @@
 # User Guide
 
-This guide walks you through practical usage of **madakit**, from installation to advanced patterns.
+This guide walks you through practical usage of **aiweave**, from installation to advanced patterns.
 
 ---
 
@@ -22,7 +22,7 @@ This guide walks you through practical usage of **madakit**, from installation t
 ### Core Package (Zero Dependencies)
 
 ```bash
-pip install madakit
+pip install aiweave
 ```
 
 Installs types, errors, ABC, and all middleware with **zero external dependencies**.
@@ -33,29 +33,29 @@ Install only what you need:
 
 ```bash
 # Cloud providers (requires httpx)
-pip install madakit[cloud]
+pip install aiweave[cloud]
 
 # Local server providers (requires httpx)
-pip install madakit[local]
+pip install aiweave[local]
 
 # Native providers
-pip install madakit[llamacpp]      # llama-cpp-python
-pip install madakit[transformers]  # transformers + torch
+pip install aiweave[llamacpp]      # llama-cpp-python
+pip install aiweave[transformers]  # transformers + torch
 
 # Metrics middleware
-pip install madakit[metrics]       # prometheus-client
+pip install aiweave[metrics]       # prometheus-client
 
 # Framework integrations
-pip install madakit[langchain]
-pip install madakit[llamaindex]
-pip install madakit[fastapi]
-pip install madakit[flask]
+pip install aiweave[langchain]
+pip install aiweave[llamaindex]
+pip install aiweave[fastapi]
+pip install aiweave[flask]
 
 # Everything
-pip install madakit[all]
+pip install aiweave[all]
 
 # Development tools
-pip install madakit[dev]
+pip install aiweave[dev]
 ```
 
 ---
@@ -66,8 +66,8 @@ pip install madakit[dev]
 
 ```python
 import asyncio
-from madakit import AgentRequest
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
 
 async def main():
     client = OpenAIClient(api_key="sk-...")
@@ -104,7 +104,7 @@ asyncio.run(stream_example())
 ### With Middleware
 
 ```python
-from madakit import (
+from aiweave import (
     RetryMiddleware,
     CachingMiddleware,
     TrackingMiddleware,
@@ -157,7 +157,7 @@ asyncio.run(with_middleware())
 
 #### OpenAI
 ```python
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.providers.cloud.openai import OpenAIClient
 
 client = OpenAIClient(
     api_key="sk-...",
@@ -167,7 +167,7 @@ client = OpenAIClient(
 
 #### Anthropic
 ```python
-from madakit.providers.cloud.anthropic import AnthropicClient
+from aiweave.providers.cloud.anthropic import AnthropicClient
 
 client = AnthropicClient(
     api_key="sk-ant-...",
@@ -177,7 +177,7 @@ client = AnthropicClient(
 
 #### Google Gemini
 ```python
-from madakit.providers.cloud.gemini import GeminiClient
+from aiweave.providers.cloud.gemini import GeminiClient
 
 client = GeminiClient(
     api_key="AIza...",
@@ -187,7 +187,7 @@ client = GeminiClient(
 
 #### DeepSeek
 ```python
-from madakit.providers.cloud.deepseek import DeepSeekClient
+from aiweave.providers.cloud.deepseek import DeepSeekClient
 
 client = DeepSeekClient(
     api_key="sk-...",
@@ -197,19 +197,19 @@ client = DeepSeekClient(
 
 #### Other Cloud Providers
 ```python
-from madakit.providers.cloud.cohere import CohereClient
-from madakit.providers.cloud.mistral import MistralClient
-from madakit.providers.cloud.together import TogetherClient
-from madakit.providers.cloud.groq import GroqClient
-from madakit.providers.cloud.fireworks import FireworksClient
-from madakit.providers.cloud.replicate import ReplicateClient
+from aiweave.providers.cloud.cohere import CohereClient
+from aiweave.providers.cloud.mistral import MistralClient
+from aiweave.providers.cloud.together import TogetherClient
+from aiweave.providers.cloud.groq import GroqClient
+from aiweave.providers.cloud.fireworks import FireworksClient
+from aiweave.providers.cloud.replicate import ReplicateClient
 ```
 
 ### Local Server Providers
 
 #### Ollama
 ```python
-from madakit.providers.local_server.ollama import OllamaClient
+from aiweave.providers.local_server.ollama import OllamaClient
 
 client = OllamaClient(
     model="llama3.2",
@@ -219,7 +219,7 @@ client = OllamaClient(
 
 #### vLLM
 ```python
-from madakit.providers.local_server.vllm import VllmClient
+from aiweave.providers.local_server.vllm import VllmClient
 
 client = VllmClient(
     model="meta-llama/Llama-3.1-8B-Instruct",
@@ -229,9 +229,9 @@ client = VllmClient(
 
 #### LM Studio, Jan, GPT4All
 ```python
-from madakit.providers.local_server.lmstudio import LMStudioClient
-from madakit.providers.local_server.jan import JanClient
-from madakit.providers.local_server.gpt4all import GPT4AllClient
+from aiweave.providers.local_server.lmstudio import LMStudioClient
+from aiweave.providers.local_server.jan import JanClient
+from aiweave.providers.local_server.gpt4all import GPT4AllClient
 
 # Default ports: 1234, 1337, 4891
 ```
@@ -240,7 +240,7 @@ from madakit.providers.local_server.gpt4all import GPT4AllClient
 
 #### llama.cpp
 ```python
-from madakit.providers.native.llamacpp import LlamaCppClient
+from aiweave.providers.native.llamacpp import LlamaCppClient
 
 async with LlamaCppClient(
     model_path="/path/to/model.gguf",
@@ -251,7 +251,7 @@ async with LlamaCppClient(
 
 #### Transformers
 ```python
-from madakit.providers.native.transformers import TransformersClient
+from aiweave.providers.native.transformers import TransformersClient
 
 async with TransformersClient(
     model_name="gpt2",
@@ -267,7 +267,7 @@ async with TransformersClient(
 ### Resilience Stack
 
 ```python
-from madakit import (
+from aiweave import (
     RetryMiddleware,
     CircuitBreakerMiddleware,
     FallbackMiddleware,
@@ -300,7 +300,7 @@ client = TimeoutMiddleware(
 ### Performance Stack
 
 ```python
-from madakit import (
+from aiweave import (
     CachingMiddleware,
     RateLimitMiddleware,
     LoadBalancingMiddleware,
@@ -329,7 +329,7 @@ client = RateLimitMiddleware(
 ### Observability Stack
 
 ```python
-from madakit import (
+from aiweave import (
     LoggingMiddleware,
     MetricsMiddleware,
     TrackingMiddleware,
@@ -363,13 +363,13 @@ client = LoggingMiddleware(
 ### Advanced Stack
 
 ```python
-from madakit import (
+from aiweave import (
     ABTestMiddleware,
     ContentFilterMiddleware,
     PromptTemplateMiddleware,
     FunctionCallingMiddleware,
 )
-from madakit.tools import ToolRegistry, Tool
+from aiweave.tools import ToolRegistry, Tool
 
 # A/B test two models
 variants = [
@@ -418,7 +418,7 @@ client = PromptTemplateMiddleware(
 ### Pattern 1: Hedged Requests (Fast Fallback)
 
 ```python
-from madakit import FallbackMiddleware
+from aiweave import FallbackMiddleware
 
 client = FallbackMiddleware(
     primary=OpenAIClient(api_key="..."),
@@ -434,7 +434,7 @@ response = await client.send_request(request)
 ### Pattern 2: Consensus Voting
 
 ```python
-from madakit.middleware.consensus import ConsensusMiddleware
+from aiweave.middleware.consensus import ConsensusMiddleware
 
 client = ConsensusMiddleware(
     providers=[
@@ -453,7 +453,7 @@ print(response.metadata["votes"])  # e.g., 2 out of 3
 ### Pattern 3: Streaming with Caching
 
 ```python
-from madakit import CachingMiddleware
+from aiweave import CachingMiddleware
 
 client = CachingMiddleware(OpenAIClient(api_key="..."))
 
@@ -470,7 +470,7 @@ async for chunk in client.send_request_stream(request):
 ### Pattern 4: Per-User Rate Limiting
 
 ```python
-from madakit import RateLimitMiddleware
+from aiweave import RateLimitMiddleware
 
 client = RateLimitMiddleware(
     OpenAIClient(api_key="..."),
@@ -489,7 +489,7 @@ response = await client.send_request(request)
 ### Pattern 5: Multimodal Requests
 
 ```python
-from madakit import AgentRequest, Attachment
+from aiweave import AgentRequest, Attachment
 
 # Image input
 with open("chart.png", "rb") as f:
@@ -552,7 +552,7 @@ middleware:
 ### Load Configuration
 
 ```python
-from madakit.config import ConfigLoader
+from aiweave.config import ConfigLoader
 
 loader = ConfigLoader.from_yaml("config.yaml")
 client = loader.build_stack()
@@ -591,8 +591,8 @@ client = loader.build_stack()
 ```python
 from fastapi import FastAPI, Depends
 from fastapi.responses import StreamingResponse
-from madakit.integrations.fastapi import get_client, stream_response
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.fastapi import get_client, stream_response
+from aiweave.providers.cloud.openai import OpenAIClient
 
 app = FastAPI()
 app.state.client = OpenAIClient(api_key="...")
@@ -619,30 +619,30 @@ async def stream(
 
 ```python
 from flask import Flask, request, jsonify
-from madakit.integrations.flask import MadaKit
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.flask import AIWeave
+from aiweave.providers.cloud.openai import OpenAIClient
 
 app = Flask(__name__)
-madakit = MadaKit()
+aiweave = AIWeave()
 
-app.config["MADAKIT_CLIENT"] = OpenAIClient(api_key="...")
-madakit.init_app(app)
+app.config["AIWEAVE_CLIENT"] = OpenAIClient(api_key="...")
+aiweave.init_app(app)
 
 @app.route("/generate", methods=["POST"])
 async def generate():
     prompt = request.json["prompt"]
     req = AgentRequest(prompt=prompt)
-    response = await madakit.client.send_request(req)
+    response = await aiweave.client.send_request(req)
     return jsonify({"content": response.content})
 ```
 
 ### LangChain
 
 ```python
-from madakit.integrations.langchain import MadaKitLLM
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.langchain import AIWeaveLLM
+from aiweave.providers.cloud.openai import OpenAIClient
 
-llm = MadaKitLLM(
+llm = AIWeaveLLM(
     client=OpenAIClient(api_key="..."),
     system_prompt="You are a helpful assistant",
     max_tokens=100
@@ -663,11 +663,11 @@ result = await chain.arun(topic="asyncio")
 ### LlamaIndex
 
 ```python
-from madakit.integrations.llamaindex import MadaKitLLM, MadaKitEmbedding
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.llamaindex import AIWeaveLLM, AIWeaveEmbedding
+from aiweave.providers.cloud.openai import OpenAIClient
 
-llm = MadaKitLLM(client=OpenAIClient(api_key="..."))
-embed_model = MadaKitEmbedding(client=EmbeddingProvider(api_key="..."))
+llm = AIWeaveLLM(client=OpenAIClient(api_key="..."))
+embed_model = AIWeaveEmbedding(client=EmbeddingProvider(api_key="..."))
 
 # Use in LlamaIndex
 from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
@@ -680,7 +680,7 @@ index = VectorStoreIndex.from_documents(
 )
 
 query_engine = index.as_query_engine()
-response = await query_engine.aquery("What is madakit?")
+response = await query_engine.aquery("What is aiweave?")
 ```
 
 ---
@@ -700,7 +700,7 @@ async with OpenAIClient(api_key="...") as client:
 Catch specific exceptions:
 
 ```python
-from madakit import RetryExhaustedError, CircuitOpenError
+from aiweave import RetryExhaustedError, CircuitOpenError
 
 try:
     response = await client.send_request(request)
@@ -714,7 +714,7 @@ except CircuitOpenError:
 Cache identical requests to save cost:
 
 ```python
-from madakit import CachingMiddleware
+from aiweave import CachingMiddleware
 
 client = CachingMiddleware(
     OpenAIClient(api_key="..."),
@@ -727,7 +727,7 @@ client = CachingMiddleware(
 Use tracking and metrics in production:
 
 ```python
-from madakit import TrackingMiddleware, MetricsMiddleware
+from aiweave import TrackingMiddleware, MetricsMiddleware
 
 client = MetricsMiddleware(
     TrackingMiddleware(OpenAIClient(api_key="..."))
@@ -740,7 +740,7 @@ client = MetricsMiddleware(
 Prevent runaway costs:
 
 ```python
-from madakit import CostControlMiddleware
+from aiweave import CostControlMiddleware
 
 client = CostControlMiddleware(
     OpenAIClient(api_key="..."),
@@ -766,7 +766,7 @@ else:
 Always have a backup provider:
 
 ```python
-from madakit import FallbackMiddleware
+from aiweave import FallbackMiddleware
 
 client = FallbackMiddleware(
     primary=OpenAIClient(api_key="..."),
@@ -781,7 +781,7 @@ client = FallbackMiddleware(
 Filter sensitive data:
 
 ```python
-from madakit import ContentFilterMiddleware
+from aiweave import ContentFilterMiddleware
 
 client = ContentFilterMiddleware(
     OpenAIClient(api_key="..."),
@@ -793,7 +793,7 @@ client = ContentFilterMiddleware(
 Reuse prompt templates:
 
 ```python
-from madakit import PromptTemplateMiddleware
+from aiweave import PromptTemplateMiddleware
 
 client = PromptTemplateMiddleware(
     OpenAIClient(api_key="..."),

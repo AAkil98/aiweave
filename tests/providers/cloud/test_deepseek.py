@@ -17,11 +17,11 @@ import json
 import httpx
 import pytest
 
-from madakit._errors import ProviderError
-from madakit._types import AgentRequest, AgentResponse, Attachment
-from madakit.providers._http_base import HttpAgentClient
-from madakit.providers._openai_compat import OpenAICompatMixin
-from madakit.providers.cloud.deepseek import DeepSeekClient
+from aiweave._errors import ProviderError
+from aiweave._types import AgentRequest, AgentResponse, Attachment
+from aiweave.providers._http_base import HttpAgentClient
+from aiweave.providers._openai_compat import OpenAICompatMixin
+from aiweave.providers.cloud.deepseek import DeepSeekClient
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -60,13 +60,13 @@ class TestModuleExports:
 
     def test_deepseek_client_in_all(self) -> None:
         """DeepSeekClient is listed in __all__."""
-        from madakit.providers.cloud import deepseek
+        from aiweave.providers.cloud import deepseek
 
         assert "DeepSeekClient" in deepseek.__all__
 
     def test_deepseek_client_importable(self) -> None:
         """DeepSeekClient can be imported directly from its module."""
-        from madakit.providers.cloud.deepseek import DeepSeekClient as DC
+        from aiweave.providers.cloud.deepseek import DeepSeekClient as DC
 
         assert DC is DeepSeekClient
 

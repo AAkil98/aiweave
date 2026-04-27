@@ -52,7 +52,7 @@ Middleware wraps providers to add functionality without changing the provider im
 Stack middleware from innermost (closest to provider) to outermost:
 
 ```python
-from madakit.middleware import (
+from aiweave.middleware import (
     LoggingMiddleware,
     TimeoutMiddleware,
     TrackingMiddleware,
@@ -93,7 +93,7 @@ client = LoggingMiddleware(              # 6. Log everything
 ### Basic Retry
 
 ```python
-from madakit.middleware import RetryMiddleware
+from aiweave.middleware import RetryMiddleware
 
 client = RetryMiddleware(
     client=provider,
@@ -104,7 +104,7 @@ client = RetryMiddleware(
 ### Caching with TTL
 
 ```python
-from madakit.middleware import CachingMiddleware
+from aiweave.middleware import CachingMiddleware
 
 client = CachingMiddleware(
     client=provider,
@@ -115,7 +115,7 @@ client = CachingMiddleware(
 ### Fallback Chain
 
 ```python
-from madakit.middleware import FallbackMiddleware
+from aiweave.middleware import FallbackMiddleware
 
 client = FallbackMiddleware(
     primary=openai_client,
@@ -126,7 +126,7 @@ client = FallbackMiddleware(
 ### Load Balancing
 
 ```python
-from madakit.middleware import LoadBalancingMiddleware
+from aiweave.middleware import LoadBalancingMiddleware
 
 client = LoadBalancingMiddleware(
     providers=[
@@ -140,7 +140,7 @@ client = LoadBalancingMiddleware(
 ### Cost Control
 
 ```python
-from madakit.middleware import CostControlMiddleware
+from aiweave.middleware import CostControlMiddleware
 
 client = CostControlMiddleware(
     client=provider,
@@ -154,7 +154,7 @@ client = CostControlMiddleware(
 Create custom middleware by subclassing `BaseAgentClient`:
 
 ```python
-from madakit import BaseAgentClient, AgentRequest, AgentResponse
+from aiweave import BaseAgentClient, AgentRequest, AgentResponse
 
 class MyMiddleware(BaseAgentClient):
     def __init__(self, client: BaseAgentClient):

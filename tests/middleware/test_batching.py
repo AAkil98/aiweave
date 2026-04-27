@@ -11,9 +11,9 @@ from typing import AsyncIterator
 
 import pytest
 
-from madakit._errors import MiddlewareError
-from madakit._types import AgentRequest, AgentResponse
-from madakit.middleware.batching import BatchingMiddleware
+from aiweave._errors import MiddlewareError
+from aiweave._types import AgentRequest, AgentResponse
+from aiweave.middleware.batching import BatchingMiddleware
 
 from helpers import MockProvider
 
@@ -34,12 +34,12 @@ class TestModuleExports:
     """Verify batching module exports."""
 
     def test_module_has_all(self) -> None:
-        from madakit.middleware import batching
+        from aiweave.middleware import batching
 
         assert hasattr(batching, "__all__")
 
     def test_all_contains_batching_middleware(self) -> None:
-        from madakit.middleware.batching import __all__
+        from aiweave.middleware.batching import __all__
 
         assert "BatchingMiddleware" in __all__
 

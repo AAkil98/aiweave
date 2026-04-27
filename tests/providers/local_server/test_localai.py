@@ -18,11 +18,11 @@ import json
 import httpx
 import pytest
 
-from madakit._errors import ProviderError
-from madakit._types import AgentRequest, AgentResponse, Attachment
-from madakit.providers._http_base import HttpAgentClient
-from madakit.providers._openai_compat import OpenAICompatMixin
-from madakit.providers.local_server.localai import LocalAIClient
+from aiweave._errors import ProviderError
+from aiweave._types import AgentRequest, AgentResponse, Attachment
+from aiweave.providers._http_base import HttpAgentClient
+from aiweave.providers._openai_compat import OpenAICompatMixin
+from aiweave.providers.local_server.localai import LocalAIClient
 
 
 # ---------------------------------------------------------------------------
@@ -35,13 +35,13 @@ class TestModuleExports:
 
     def test_localai_client_in_all(self) -> None:
         """LocalAIClient is listed in __all__."""
-        from madakit.providers.local_server import localai
+        from aiweave.providers.local_server import localai
 
         assert "LocalAIClient" in localai.__all__
 
     def test_localai_client_importable(self) -> None:
         """LocalAIClient can be imported directly from its module."""
-        from madakit.providers.local_server.localai import LocalAIClient as LC
+        from aiweave.providers.local_server.localai import LocalAIClient as LC
 
         assert LC is LocalAIClient
 

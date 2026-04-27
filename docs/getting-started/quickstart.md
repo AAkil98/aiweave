@@ -1,19 +1,19 @@
 # Quickstart
 
-Get started with madakit in 5 minutes.
+Get started with aiweave in 5 minutes.
 
 ## Installation
 
 ```bash
-pip install madakit[cloud]
+pip install aiweave[cloud]
 ```
 
 ## Your First Request
 
 ```python
 import asyncio
-from madakit import AgentRequest
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
 
 async def main():
     # Create client
@@ -37,7 +37,7 @@ asyncio.run(main())
 Wrap your provider with middleware for production features:
 
 ```python
-from madakit.middleware import RetryMiddleware, CachingMiddleware
+from aiweave.middleware import RetryMiddleware, CachingMiddleware
 
 # Wrap provider with caching and retry
 client = RetryMiddleware(
@@ -66,15 +66,15 @@ The same code works with any provider:
 
 ```python
 # OpenAI
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.providers.cloud.openai import OpenAIClient
 client = OpenAIClient(api_key="sk-...")
 
 # Anthropic
-from madakit.providers.cloud.anthropic import AnthropicClient
+from aiweave.providers.cloud.anthropic import AnthropicClient
 client = AnthropicClient(api_key="sk-ant-...")
 
 # Ollama (local)
-from madakit.providers.local_server.ollama import OllamaClient
+from aiweave.providers.local_server.ollama import OllamaClient
 client = OllamaClient(model="llama3.1")
 
 # All use the same interface
@@ -102,7 +102,7 @@ middleware:
 ```
 
 ```python
-from madakit.config import ConfigLoader
+from aiweave.config import ConfigLoader
 
 loader = ConfigLoader()
 client = loader.from_yaml("config.yaml")
@@ -113,9 +113,9 @@ response = await client.send_request(request)
 
 ```python
 import asyncio
-from madakit import AgentRequest
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.middleware import (
+from aiweave import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.middleware import (
     RetryMiddleware,
     CachingMiddleware,
     TrackingMiddleware,

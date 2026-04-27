@@ -1,6 +1,6 @@
 """Tests for LlamaIndex integration.
 
-Covers MadaKitLLM and MadaKitEmbedding wrappers.
+Covers AIWeaveLLM and AIWeaveEmbedding wrappers.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ except ImportError:
     LLAMAINDEX_AVAILABLE = False
 
 if LLAMAINDEX_AVAILABLE:
-    from madakit.integrations.llamaindex import MadaKitLLM, MadaKitEmbedding
+    from aiweave.integrations.llamaindex import AIWeaveLLM, AIWeaveEmbedding
 
 from helpers import MockProvider
 
@@ -30,52 +30,52 @@ class TestModuleExports:
 
     def test_module_has_all(self) -> None:
         """Module exports __all__."""
-        from madakit.integrations import llamaindex
+        from aiweave.integrations import llamaindex
 
         assert hasattr(llamaindex, "__all__")
 
-    def test_all_contains_madakit_llm(self) -> None:
-        """__all__ contains MadaKitLLM."""
-        from madakit.integrations.llamaindex import __all__
+    def test_all_contains_aiweave_llm(self) -> None:
+        """__all__ contains AIWeaveLLM."""
+        from aiweave.integrations.llamaindex import __all__
 
-        assert "MadaKitLLM" in __all__
+        assert "AIWeaveLLM" in __all__
 
-    def test_all_contains_madakit_embedding(self) -> None:
-        """__all__ contains MadaKitEmbedding."""
-        from madakit.integrations.llamaindex import __all__
+    def test_all_contains_aiweave_embedding(self) -> None:
+        """__all__ contains AIWeaveEmbedding."""
+        from aiweave.integrations.llamaindex import __all__
 
-        assert "MadaKitEmbedding" in __all__
+        assert "AIWeaveEmbedding" in __all__
 
 
-class TestMadaKitLLMConstructor:
-    """Test MadaKitLLM constructor."""
+class TestAIWeaveLLMConstructor:
+    """Test AIWeaveLLM constructor."""
 
     def test_valid_constructor(self) -> None:
         """Constructor initializes with client."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         assert llm.client is client
 
     def test_metadata_property(self) -> None:
         """metadata property returns LLM info."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         metadata = llm.metadata
 
-        assert metadata["model"] == "madakit"
+        assert metadata["model"] == "aiweave"
         assert metadata["max_tokens"] == 1024
         assert metadata["temperature"] == 0.7
 
 
-class TestMadaKitLLMCompletion:
-    """Test MadaKitLLM completion methods."""
+class TestAIWeaveLLMCompletion:
+    """Test AIWeaveLLM completion methods."""
 
     def test_sync_complete_raises(self) -> None:
         """Sync complete raises NotImplementedError."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         with pytest.raises(NotImplementedError, match="async methods"):
             llm.complete("Hello")
@@ -84,7 +84,7 @@ class TestMadaKitLLMCompletion:
     async def test_async_complete(self) -> None:
         """Async acomplete delegates to client."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         response = await llm.acomplete("Hello")
 
@@ -94,7 +94,7 @@ class TestMadaKitLLMCompletion:
     async def test_async_complete_with_system_prompt(self) -> None:
         """Async acomplete includes system prompt."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
         llm.system_prompt = "Be concise"
 
         response = await llm.acomplete("What is AI?")
@@ -102,13 +102,13 @@ class TestMadaKitLLMCompletion:
         assert "What is AI?" in response.text
 
 
-class TestMadaKitLLMChat:
-    """Test MadaKitLLM chat methods."""
+class TestAIWeaveLLMChat:
+    """Test AIWeaveLLM chat methods."""
 
     def test_sync_chat_raises(self) -> None:
         """Sync chat raises NotImplementedError."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         messages = [ChatMessage(role="user", content="Hello")]
 
@@ -119,7 +119,7 @@ class TestMadaKitLLMChat:
     async def test_async_chat(self) -> None:
         """Async achat delegates to client."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         messages = [ChatMessage(role="user", content="Hello")]
         response = await llm.achat(messages)
@@ -131,7 +131,7 @@ class TestMadaKitLLMChat:
     async def test_async_chat_with_system_message(self) -> None:
         """Async achat handles system messages."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         messages = [
             ChatMessage(role="system", content="Be helpful"),
@@ -145,7 +145,7 @@ class TestMadaKitLLMChat:
     async def test_async_chat_with_conversation(self) -> None:
         """Async achat handles multi-turn conversations."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         messages = [
             ChatMessage(role="user", content="First question"),
@@ -157,24 +157,24 @@ class TestMadaKitLLMChat:
         assert response.message.role == "assistant"
 
 
-class TestMadaKitEmbeddingConstructor:
-    """Test MadaKitEmbedding constructor."""
+class TestAIWeaveEmbeddingConstructor:
+    """Test AIWeaveEmbedding constructor."""
 
     def test_valid_constructor(self) -> None:
         """Constructor initializes with client."""
         client = MockProvider()
-        embedding = MadaKitEmbedding(client=client)
+        embedding = AIWeaveEmbedding(client=client)
 
         assert embedding.client is client
 
 
-class TestMadaKitEmbeddingMethods:
-    """Test MadaKitEmbedding embedding methods."""
+class TestAIWeaveEmbeddingMethods:
+    """Test AIWeaveEmbedding embedding methods."""
 
     def test_sync_query_embedding_raises(self) -> None:
         """Sync query embedding raises NotImplementedError."""
         client = MockProvider()
-        embedding = MadaKitEmbedding(client=client)
+        embedding = AIWeaveEmbedding(client=client)
 
         with pytest.raises(NotImplementedError, match="async methods"):
             embedding._get_query_embedding("test")
@@ -182,7 +182,7 @@ class TestMadaKitEmbeddingMethods:
     def test_sync_text_embedding_raises(self) -> None:
         """Sync text embedding raises NotImplementedError."""
         client = MockProvider()
-        embedding = MadaKitEmbedding(client=client)
+        embedding = AIWeaveEmbedding(client=client)
 
         with pytest.raises(NotImplementedError, match="async methods"):
             embedding._get_text_embedding("test")
@@ -195,7 +195,7 @@ class TestMadaKitEmbeddingMethods:
         # Override the response to return JSON array
         client._response_content = "[0.1, 0.2, 0.3]"
 
-        embedding = MadaKitEmbedding(client=client)
+        embedding = AIWeaveEmbedding(client=client)
         vector = await embedding._aget_query_embedding("test query")
 
         assert isinstance(vector, list)
@@ -208,7 +208,7 @@ class TestMadaKitEmbeddingMethods:
         client = MockProvider()
         client._response_content = "[0.5, 0.6]"
 
-        embedding = MadaKitEmbedding(client=client)
+        embedding = AIWeaveEmbedding(client=client)
         vector = await embedding._aget_text_embedding("test text")
 
         assert isinstance(vector, list)
@@ -216,14 +216,14 @@ class TestMadaKitEmbeddingMethods:
         assert vector == [0.5, 0.6]
 
 
-class TestMadaKitLLMIntegration:
+class TestAIWeaveLLMIntegration:
     """Integration tests for LlamaIndex."""
 
     @pytest.mark.asyncio
     async def test_multiple_completions(self) -> None:
         """Multiple completions work correctly."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         response1 = await llm.acomplete("First")
         response2 = await llm.acomplete("Second")
@@ -235,7 +235,7 @@ class TestMadaKitLLMIntegration:
     async def test_chat_and_complete_together(self) -> None:
         """Chat and complete can be used together."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         completion = await llm.acomplete("Complete this")
         messages = [ChatMessage(role="user", content="Chat this")]
@@ -250,7 +250,7 @@ class TestMadaKitLLMIntegration:
         client = MockProvider()
         client._response_content = "[0.1, 0.2]"
 
-        embedding = MadaKitEmbedding(client=client)
+        embedding = AIWeaveEmbedding(client=client)
 
         vec1 = await embedding._aget_text_embedding("text 1")
         vec2 = await embedding._aget_text_embedding("text 2")

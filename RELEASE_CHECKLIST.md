@@ -1,6 +1,6 @@
 # Release Checklist
 
-This document outlines the steps for releasing a new version of madakit.
+This document outlines the steps for releasing a new version of aiweave.
 
 ## Pre-Release
 
@@ -10,7 +10,7 @@ This document outlines the steps for releasing a new version of madakit.
 - [x] Documentation is up-to-date
 - [x] CHANGELOG.md updated with release notes
 - [x] Version bumped in `pyproject.toml`
-- [x] `__version__` added/updated in `src/madakit/__init__.py`
+- [x] `__version__` added/updated in `src/aiweave/__init__.py`
 - [x] Development Status classifier updated (if major version)
 
 ## Release Process
@@ -18,7 +18,7 @@ This document outlines the steps for releasing a new version of madakit.
 ### 1. Version Bump (Task 17.5.1)
 
 - [x] Update version in `pyproject.toml`
-- [x] Add/update `__version__` in `src/madakit/__init__.py`
+- [x] Add/update `__version__` in `src/aiweave/__init__.py`
 - [x] Update `Development Status` classifier if needed
 - [x] Commit changes: `git commit -m "chore(release): bump version to X.Y.Z"`
 
@@ -50,7 +50,7 @@ This document outlines the steps for releasing a new version of madakit.
 
 3. Test installation from TestPyPI:
    ```bash
-   pip install --index-url https://test.pypi.org/simple/ madakit
+   pip install --index-url https://test.pypi.org/simple/ aiweave
    ```
 
 4. Publish to PyPI:
@@ -58,7 +58,7 @@ This document outlines the steps for releasing a new version of madakit.
    twine upload dist/*
    ```
 
-5. Verify on PyPI: https://pypi.org/project/madakit/
+5. Verify on PyPI: https://pypi.org/project/aiweave/
 
 #### Option B: GitHub Actions (Recommended)
 
@@ -75,9 +75,9 @@ This document outlines the steps for releasing a new version of madakit.
    - Attach distribution files to release
 
 3. Verify:
-   - Check GitHub Actions workflow: https://github.com/Madahub-dev/madakit/actions
-   - Check PyPI: https://pypi.org/project/madakit/
-   - Check GitHub release: https://github.com/Madahub-dev/madakit/releases
+   - Check GitHub Actions workflow: https://github.com/AAkil98/aiweave/actions
+   - Check PyPI: https://pypi.org/project/aiweave/
+   - Check GitHub release: https://github.com/AAkil98/aiweave/releases
 
 ### 4. Announcement (Task 17.5.4)
 
@@ -91,8 +91,8 @@ This document outlines the steps for releasing a new version of madakit.
 ## Post-Release
 
 - [ ] Verify package on PyPI
-- [ ] Test installation: `pip install madakit==X.Y.Z`
-- [ ] Test import: `python -c "import madakit; print(madakit.__version__)"`
+- [ ] Test installation: `pip install aiweave==X.Y.Z`
+- [ ] Test import: `python -c "import aiweave; print(aiweave.__version__)"`
 - [ ] Monitor GitHub issues for release-related bugs
 - [ ] Update project roadmap
 - [ ] Begin next development cycle
@@ -133,7 +133,7 @@ If a release has critical issues:
 
 ## Version Numbering
 
-madakit follows [Semantic Versioning](https://semver.org/):
+aiweave follows [Semantic Versioning](https://semver.org/):
 
 - **MAJOR** (X.0.0) — Breaking changes
 - **MINOR** (0.X.0) — New features, backward compatible

@@ -1,6 +1,6 @@
 # API Reference
 
-Complete API documentation for **madakit**.
+Complete API documentation for **aiweave**.
 
 ---
 
@@ -115,7 +115,7 @@ class TrackingStats:
 
 ### `AgentError`
 
-Base exception for all madakit errors.
+Base exception for all aiweave errors.
 
 ```python
 class AgentError(Exception):
@@ -447,7 +447,7 @@ LoggingMiddleware(
 MetricsMiddleware(
     client: BaseAgentClient,
     registry: CollectorRegistry | None = None,
-    prefix: str = "madakit",
+    prefix: str = "aiweave",
     track_labels: bool = False
 )
 ```
@@ -597,7 +597,7 @@ StreamAggregationMiddleware(
 ### FunctionCallingMiddleware
 
 ```python
-from madakit.tools import ToolRegistry, Tool
+from aiweave.tools import ToolRegistry, Tool
 
 registry = ToolRegistry()
 registry.register(Tool(
@@ -781,7 +781,7 @@ EmbeddingProvider(
 ### ConfigLoader
 
 ```python
-from madakit.config import ConfigLoader
+from aiweave.config import ConfigLoader
 
 # From YAML
 loader = ConfigLoader.from_yaml("config.yaml")
@@ -806,7 +806,7 @@ client = loader.build_stack()
 ### ToolRegistry
 
 ```python
-from madakit.tools import ToolRegistry, Tool
+from aiweave.tools import ToolRegistry, Tool
 
 registry = ToolRegistry()
 
@@ -837,7 +837,7 @@ schemas = registry.to_openapi_schemas()
 ### WorkflowEngine
 
 ```python
-from madakit.tools import Workflow, Step, WorkflowState
+from aiweave.tools import Workflow, Step, WorkflowState
 
 workflow = Workflow()
 
@@ -866,7 +866,7 @@ final_state = await workflow.execute(initial_state)
 
 ```python
 from fastapi import FastAPI, Depends
-from madakit.integrations.fastapi import get_client, stream_response
+from aiweave.integrations.fastapi import get_client, stream_response
 
 app = FastAPI()
 app.state.client = OpenAIClient(api_key="...")
@@ -889,17 +889,17 @@ async def stream(prompt: str, client = Depends(get_client)):
 
 ```python
 from flask import Flask
-from madakit.integrations.flask import MadaKit
+from aiweave.integrations.flask import AIWeave
 
 app = Flask(__name__)
-madakit = MadaKit()
+aiweave = AIWeave()
 
-app.config["MADAKIT_CLIENT"] = OpenAIClient(api_key="...")
-madakit.init_app(app)
+app.config["AIWEAVE_CLIENT"] = OpenAIClient(api_key="...")
+aiweave.init_app(app)
 
 @app.route("/chat")
 async def chat():
-    response = await madakit.client.send_request(request)
+    response = await aiweave.client.send_request(request)
     return {"content": response.content}
 ```
 
@@ -908,9 +908,9 @@ async def chat():
 ### LangChain
 
 ```python
-from madakit.integrations.langchain import MadaKitLLM
+from aiweave.integrations.langchain import AIWeaveLLM
 
-llm = MadaKitLLM(
+llm = AIWeaveLLM(
     client=OpenAIClient(api_key="..."),
     system_prompt="You are helpful",
     max_tokens=100
@@ -925,10 +925,10 @@ result = await llm.agenerate(["What is Python?"])
 ### LlamaIndex
 
 ```python
-from madakit.integrations.llamaindex import MadaKitLLM, MadaKitEmbedding
+from aiweave.integrations.llamaindex import AIWeaveLLM, AIWeaveEmbedding
 
-llm = MadaKitLLM(client=OpenAIClient(api_key="..."))
-embed_model = MadaKitEmbedding(client=EmbeddingProvider(api_key="..."))
+llm = AIWeaveLLM(client=OpenAIClient(api_key="..."))
+embed_model = AIWeaveEmbedding(client=EmbeddingProvider(api_key="..."))
 
 # Use in LlamaIndex
 response = await llm.acomplete("What is AI?")
@@ -943,13 +943,13 @@ embedding = await embed_model.aget_query_embedding("query text")
 
 ```bash
 # Generate provider boilerplate
-python -m madakit.cli.scaffold provider MyProvider --output my_provider.py
+python -m aiweave.cli.scaffold provider MyProvider --output my_provider.py
 
 # Generate middleware boilerplate
-python -m madakit.cli.scaffold middleware MyMiddleware --output my_middleware.py
+python -m aiweave.cli.scaffold middleware MyMiddleware --output my_middleware.py
 
 # Generate test template
-python -m madakit.cli.scaffold test MyProvider --output test_my_provider.py
+python -m aiweave.cli.scaffold test MyProvider --output test_my_provider.py
 ```
 
 ---
@@ -958,10 +958,10 @@ python -m madakit.cli.scaffold test MyProvider --output test_my_provider.py
 
 ```bash
 # Migrate LangChain code
-python -m madakit.cli.migrate langchain input.py --output output.py
+python -m aiweave.cli.migrate langchain input.py --output output.py
 
 # Check compatibility
-python -m madakit.cli.migrate check input.py
+python -m aiweave.cli.migrate check input.py
 ```
 
 ---
@@ -969,14 +969,14 @@ python -m madakit.cli.migrate check input.py
 ## Testing Utilities
 
 ```python
-from madakit.testing.utils import (
+from aiweave.testing.utils import (
     MockProvider,
     assert_cache_hit,
     assert_cache_miss,
     assert_retry_count,
     assert_response_time
 )
-from madakit.testing.fixtures import (
+from aiweave.testing.fixtures import (
     mock_provider,
     sample_request,
     sample_response

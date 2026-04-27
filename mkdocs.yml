@@ -1,10 +1,10 @@
-site_name: madakit
-site_url: https://madakit.readthedocs.io
+site_name: aiweave
+site_url: https://aiweave.readthedocs.io
 site_description: Composable AI client library — cloud, local, and native providers behind one async interface, layered with middleware.
-site_author: Mada Hub
+site_author: Akil Abderrahim
 
-repo_name: Madahub-dev/madakit
-repo_url: https://github.com/Madahub-dev/madakit
+repo_name: AAkil98/aiweave
+repo_url: https://github.com/AAkil98/aiweave
 edit_uri: edit/main/docs/
 
 theme:
@@ -79,11 +79,11 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/Madahub-dev/madakit
+      link: https://github.com/AAkil98/aiweave
     - icon: fontawesome/brands/python
-      link: https://pypi.org/project/madakit/
+      link: https://pypi.org/project/aiweave/
 
 extra_css:
   - stylesheets/extra.css
 
-copyright: Copyright &copy; 2026 Mada Hub
+copyright: Copyright &copy; 2026 Akil Abderrahim

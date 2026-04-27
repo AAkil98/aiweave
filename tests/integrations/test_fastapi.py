@@ -17,9 +17,9 @@ except ImportError:
     FASTAPI_AVAILABLE = False
 
 if FASTAPI_AVAILABLE:
-    from madakit.integrations.fastapi import get_client, stream_response
+    from aiweave.integrations.fastapi import get_client, stream_response
 
-from madakit._types import AgentRequest
+from aiweave._types import AgentRequest
 from helpers import MockProvider
 
 pytestmark = pytest.mark.skipif(
@@ -32,19 +32,19 @@ class TestModuleExports:
 
     def test_module_has_all(self) -> None:
         """Module exports __all__."""
-        from madakit.integrations import fastapi
+        from aiweave.integrations import fastapi
 
         assert hasattr(fastapi, "__all__")
 
     def test_all_contains_get_client(self) -> None:
         """__all__ contains get_client."""
-        from madakit.integrations.fastapi import __all__
+        from aiweave.integrations.fastapi import __all__
 
         assert "get_client" in __all__
 
     def test_all_contains_stream_response(self) -> None:
         """__all__ contains stream_response."""
-        from madakit.integrations.fastapi import __all__
+        from aiweave.integrations.fastapi import __all__
 
         assert "stream_response" in __all__
 
@@ -56,7 +56,7 @@ class TestGetClientDependency:
         """get_client retrieves client from app state."""
         app = FastAPI()
         client = MockProvider()
-        app.state.madakit_client = client
+        app.state.aiweave_client = client
 
         @app.get("/test")
         async def endpoint(c=Depends(get_client)):
@@ -78,7 +78,7 @@ class TestGetClientDependency:
         app.state.my_custom_client = client
 
         # Simplified: just verify the default key works
-        app.state.madakit_client = client
+        app.state.aiweave_client = client
 
         @app.get("/test")
         async def endpoint(c=Depends(get_client)):
@@ -114,7 +114,7 @@ class TestStreamResponse:
         """stream_response creates StreamingResponse."""
         app = FastAPI()
         client = MockProvider()
-        app.state.madakit_client = client
+        app.state.aiweave_client = client
 
         @app.get("/stream")
         async def endpoint(c=Depends(get_client)):
@@ -131,7 +131,7 @@ class TestStreamResponse:
         """stream_response yields SSE-formatted chunks."""
         app = FastAPI()
         client = MockProvider()
-        app.state.madakit_client = client
+        app.state.aiweave_client = client
 
         @app.get("/stream")
         async def endpoint(c=Depends(get_client)):
@@ -153,7 +153,7 @@ class TestFastAPIIntegration:
         """Full request-response cycle works."""
         app = FastAPI()
         client = MockProvider()
-        app.state.madakit_client = client
+        app.state.aiweave_client = client
 
         @app.post("/generate")
         async def generate(prompt: str, c=Depends(get_client)):
@@ -174,7 +174,7 @@ class TestFastAPIIntegration:
         """Multiple endpoints can share the same client."""
         app = FastAPI()
         client = MockProvider()
-        app.state.madakit_client = client
+        app.state.aiweave_client = client
 
         @app.get("/endpoint1")
         async def endpoint1(c=Depends(get_client)):

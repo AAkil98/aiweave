@@ -1,8 +1,8 @@
-# madakit
+# aiweave
 
 **Composable AI client library — cloud, local, and native providers behind one async interface, layered with middleware.**
 
-[![PyPI version](https://badge.fury.io/py/madakit.svg)](https://pypi.org/project/madakit/)
+[![PyPI version](https://badge.fury.io/py/aiweave.svg)](https://pypi.org/project/aiweave/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
@@ -24,30 +24,30 @@
 
 ```bash
 # Core library (zero dependencies)
-pip install madakit
+pip install aiweave
 
 # With cloud providers (httpx)
-pip install madakit[cloud]
+pip install aiweave[cloud]
 
 # With local server providers (httpx)
-pip install madakit[local]
+pip install aiweave[local]
 
 # With native providers (transformers, llama-cpp-python)
-pip install madakit[native]
+pip install aiweave[native]
 
 # With metrics support (prometheus-client)
-pip install madakit[metrics]
+pip install aiweave[metrics]
 
 # Everything
-pip install madakit[all]
+pip install aiweave[all]
 ```
 
 ## Quickstart
 
 ```python
-from madakit import AgentRequest
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.middleware import RetryMiddleware, CachingMiddleware
+from aiweave import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.middleware import RetryMiddleware, CachingMiddleware
 
 # Create a provider
 provider = OpenAIClient(api_key="sk-...")
@@ -81,19 +81,19 @@ async for chunk in client.send_request_stream(request):
 
 ```python
 # OpenAI
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave.providers.cloud.openai import OpenAIClient
 client = OpenAIClient(api_key="sk-...", model="gpt-4")
 
 # Anthropic
-from madakit.providers.cloud.anthropic import AnthropicClient
+from aiweave.providers.cloud.anthropic import AnthropicClient
 client = AnthropicClient(api_key="sk-ant-...", model="claude-3-5-sonnet-20241022")
 
 # Google Gemini
-from madakit.providers.cloud.gemini import GeminiClient
+from aiweave.providers.cloud.gemini import GeminiClient
 client = GeminiClient(api_key="...", model="gemini-1.5-pro")
 
 # DeepSeek
-from madakit.providers.cloud.deepseek import DeepSeekClient
+from aiweave.providers.cloud.deepseek import DeepSeekClient
 client = DeepSeekClient(api_key="...", model="deepseek-chat")
 ```
 
@@ -101,15 +101,15 @@ client = DeepSeekClient(api_key="...", model="deepseek-chat")
 
 ```python
 # Ollama
-from madakit.providers.local_server.ollama import OllamaClient
+from aiweave.providers.local_server.ollama import OllamaClient
 client = OllamaClient(model="llama3.1")
 
 # vLLM
-from madakit.providers.local_server.vllm import VLLMClient
+from aiweave.providers.local_server.vllm import VLLMClient
 client = VLLMClient(model="meta-llama/Llama-3.1-70B", base_url="http://localhost:8000")
 
 # LM Studio
-from madakit.providers.local_server.lmstudio import LMStudioClient
+from aiweave.providers.local_server.lmstudio import LMStudioClient
 client = LMStudioClient(model="llama-3.1-8b")
 ```
 
@@ -117,11 +117,11 @@ client = LMStudioClient(model="llama-3.1-8b")
 
 ```python
 # Transformers (Hugging Face)
-from madakit.providers.native.transformers import TransformersClient
+from aiweave.providers.native.transformers import TransformersClient
 client = TransformersClient(model_name="meta-llama/Llama-3.2-1B-Instruct")
 
 # llama.cpp
-from madakit.providers.native.llamacpp import LlamaCppClient
+from aiweave.providers.native.llamacpp import LlamaCppClient
 client = LlamaCppClient(model_path="./models/llama-3.1-8b.gguf")
 ```
 
@@ -130,7 +130,7 @@ client = LlamaCppClient(model_path="./models/llama-3.1-8b.gguf")
 ### Production Stack
 
 ```python
-from madakit.middleware import (
+from aiweave.middleware import (
     RetryMiddleware,
     CircuitBreakerMiddleware,
     CachingMiddleware,
@@ -161,7 +161,7 @@ client = LoggingMiddleware(
 ### Fallback Chain
 
 ```python
-from madakit.middleware import FallbackMiddleware
+from aiweave.middleware import FallbackMiddleware
 
 client = FallbackMiddleware(
     primary=openai_client,
@@ -172,7 +172,7 @@ client = FallbackMiddleware(
 ### Multi-Provider Consensus
 
 ```python
-from madakit.middleware import ConsensusMiddleware
+from aiweave.middleware import ConsensusMiddleware
 
 client = ConsensusMiddleware(
     providers=[openai_client, anthropic_client, gemini_client],
@@ -202,7 +202,7 @@ middleware:
 ```
 
 ```python
-from madakit.config import ConfigLoader
+from aiweave.config import ConfigLoader
 
 loader = ConfigLoader()
 client = loader.from_yaml("config.yaml")
@@ -213,9 +213,9 @@ client = loader.from_yaml("config.yaml")
 ### LangChain
 
 ```python
-from madakit.integrations.langchain import MadaKitLLM
+from aiweave.integrations.langchain import AIWeaveLLM
 
-llm = MadaKitLLM(client=client)
+llm = AIWeaveLLM(client=client)
 result = await llm.apredict("What is the capital of France?")
 ```
 
@@ -223,10 +223,10 @@ result = await llm.apredict("What is the capital of France?")
 
 ```python
 from fastapi import FastAPI, Depends
-from madakit.integrations.fastapi import get_client, stream_response
+from aiweave.integrations.fastapi import get_client, stream_response
 
 app = FastAPI()
-app.state.madakit_client = client
+app.state.aiweave_client = client
 
 @app.post("/chat")
 async def chat(request: dict, client=Depends(get_client)):
@@ -272,7 +272,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Links
 
-- **Documentation:** [readthedocs.io](https://madakit.readthedocs.io)
-- **PyPI:** [pypi.org/project/madakit](https://pypi.org/project/madakit/)
-- **GitHub:** [github.com/Madahub-dev/madakit](https://github.com/Madahub-dev/madakit)
-- **Issues:** [github.com/Madahub-dev/madakit/issues](https://github.com/Madahub-dev/madakit/issues)
+- **Documentation:** [readthedocs.io](https://aiweave.readthedocs.io)
+- **PyPI:** [pypi.org/project/aiweave](https://pypi.org/project/aiweave/)
+- **GitHub:** [github.com/AAkil98/aiweave](https://github.com/AAkil98/aiweave)
+- **Issues:** [github.com/AAkil98/aiweave/issues](https://github.com/AAkil98/aiweave/issues)

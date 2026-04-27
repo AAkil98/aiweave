@@ -1,6 +1,6 @@
 # Framework Integrations
 
-madakit integrates with popular Python frameworks for AI applications.
+aiweave integrates with popular Python frameworks for AI applications.
 
 ## LangChain
 
@@ -9,20 +9,20 @@ Drop-in LLM wrapper for LangChain applications.
 ### Installation
 
 ```bash
-pip install madakit[cloud] langchain
+pip install aiweave[cloud] langchain
 ```
 
 ### Usage
 
 ```python
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.integrations.langchain import MadaKitLLM
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.langchain import AIWeaveLLM
 
-# Create madakit client
+# Create aiweave client
 provider = OpenAIClient(api_key="sk-...")
 
 # Wrap in LangChain LLM
-llm = MadaKitLLM(client=provider)
+llm = AIWeaveLLM(client=provider)
 
 # Use with LangChain
 result = await llm.apredict("What is the capital of France?")
@@ -36,7 +36,7 @@ async for token in llm.astream("Write a poem"):
 ### With Middleware
 
 ```python
-from madakit.middleware import RetryMiddleware, CachingMiddleware
+from aiweave.middleware import RetryMiddleware, CachingMiddleware
 
 client = RetryMiddleware(
     client=CachingMiddleware(
@@ -46,7 +46,7 @@ client = RetryMiddleware(
     max_attempts=3
 )
 
-llm = MadaKitLLM(client=client)
+llm = AIWeaveLLM(client=client)
 ```
 
 ## LlamaIndex
@@ -56,16 +56,16 @@ LLM and embedding wrappers for LlamaIndex.
 ### Installation
 
 ```bash
-pip install madakit[cloud] llama-index
+pip install aiweave[cloud] llama-index
 ```
 
 ### LLM Usage
 
 ```python
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.integrations.llamaindex import MadaKitLLM
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.llamaindex import AIWeaveLLM
 
-llm = MadaKitLLM(client=OpenAIClient(api_key="sk-..."))
+llm = AIWeaveLLM(client=OpenAIClient(api_key="sk-..."))
 
 # Completion
 response = await llm.acomplete("What is Python?")
@@ -82,10 +82,10 @@ print(response.message.content)
 ### Embedding Usage
 
 ```python
-from madakit.integrations.llamaindex import MadaKitEmbedding
-from madakit.providers.specialized.embedding import EmbeddingProvider
+from aiweave.integrations.llamaindex import AIWeaveEmbedding
+from aiweave.providers.specialized.embedding import EmbeddingProvider
 
-embedding = MadaKitEmbedding(
+embedding = AIWeaveEmbedding(
     client=EmbeddingProvider(api_key="sk-...")
 )
 
@@ -103,21 +103,21 @@ Dependency injection and streaming helpers for FastAPI applications.
 ### Installation
 
 ```bash
-pip install madakit[cloud] fastapi uvicorn
+pip install aiweave[cloud] fastapi uvicorn
 ```
 
 ### Setup
 
 ```python
 from fastapi import FastAPI, Depends
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.integrations.fastapi import get_client, stream_response
-from madakit import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.fastapi import get_client, stream_response
+from aiweave import AgentRequest
 
 app = FastAPI()
 
 # Store client in app state
-app.state.madakit_client = OpenAIClient(api_key="sk-...")
+app.state.aiweave_client = OpenAIClient(api_key="sk-...")
 ```
 
 ### Non-Streaming Endpoint
@@ -166,21 +166,21 @@ Extension class for Flask applications.
 ### Installation
 
 ```bash
-pip install madakit[cloud] flask
+pip install aiweave[cloud] flask
 ```
 
 ### Setup
 
 ```python
 from flask import Flask, request, jsonify
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.integrations.flask import MadaKit
-from madakit import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.integrations.flask import AIWeave
+from aiweave import AgentRequest
 
 app = Flask(__name__)
-app.config["MADAKIT_CLIENT"] = OpenAIClient(api_key="sk-...")
+app.config["AIWEAVE_CLIENT"] = OpenAIClient(api_key="sk-...")
 
-madakit = MadaKit(app)
+aiweave = AIWeave(app)
 ```
 
 ### Endpoint
@@ -193,7 +193,7 @@ def chat():
 
     # Async wrapper for sync Flask
     import asyncio
-    response = asyncio.run(madakit.client.send_request(agent_request))
+    response = asyncio.run(aiweave.client.send_request(agent_request))
 
     return jsonify({
         "content": response.content,
@@ -204,14 +204,14 @@ def chat():
 ### Streaming (simplified)
 
 ```python
-from madakit.integrations.flask import stream_response
+from aiweave.integrations.flask import stream_response
 
 @app.route("/chat/stream", methods=["POST"])
 def chat_stream():
     data = request.get_json()
     agent_request = AgentRequest(**data)
 
-    return stream_response(madakit.client.send_request_stream(agent_request))
+    return stream_response(aiweave.client.send_request_stream(agent_request))
 ```
 
 ## Comparison

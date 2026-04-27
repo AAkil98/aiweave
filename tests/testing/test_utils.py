@@ -9,8 +9,8 @@ import time
 
 import pytest
 
-from madakit._types import AgentRequest, AgentResponse
-from madakit.testing.utils import (
+from aiweave._types import AgentRequest, AgentResponse
+from aiweave.testing.utils import (
     MockProvider,
     assert_cache_hit,
     assert_cache_miss,

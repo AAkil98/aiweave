@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from madakit.providers.cloud.groq import GroqClient
+from aiweave.providers.cloud.groq import GroqClient
 
 
 class TestGroqClient:

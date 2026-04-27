@@ -1,4 +1,4 @@
-"""Shared test helper classes for the mada-modelkit test suite.
+"""Shared test helper classes for the aiweave test suite.
 
 Provides MockProvider — a configurable BaseAgentClient implementation used
 across unit tests for middleware and composition. Supports pre-loaded
@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import asyncio
 
-from madakit._base import BaseAgentClient
-from madakit._types import AgentRequest, AgentResponse
+from aiweave._base import BaseAgentClient
+from aiweave._types import AgentRequest, AgentResponse
 
 
 class MockProvider(BaseAgentClient):

@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import pytest
 
-from madakit._errors import MiddlewareError
-from madakit._types import AgentRequest, AgentResponse, StreamChunk
-from madakit.middleware.content_filter import ContentFilterMiddleware
+from aiweave._errors import MiddlewareError
+from aiweave._types import AgentRequest, AgentResponse, StreamChunk
+from aiweave.middleware.content_filter import ContentFilterMiddleware
 
 from helpers import MockProvider
 
@@ -20,13 +20,13 @@ class TestModuleExports:
 
     def test_all_exports(self) -> None:
         """__all__ contains only ContentFilterMiddleware."""
-        from madakit.middleware import content_filter
+        from aiweave.middleware import content_filter
 
         assert content_filter.__all__ == ["ContentFilterMiddleware"]
 
     def test_middleware_importable(self) -> None:
         """ContentFilterMiddleware can be imported from module."""
-        from madakit.middleware.content_filter import (
+        from aiweave.middleware.content_filter import (
             ContentFilterMiddleware as CFM,
         )
 

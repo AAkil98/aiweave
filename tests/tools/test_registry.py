@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import pytest
 
-from madakit._errors import MiddlewareError
-from madakit.tools.registry import Tool, ToolRegistry
+from aiweave._errors import MiddlewareError
+from aiweave.tools.registry import Tool, ToolRegistry
 
 
 class TestModuleExports:
@@ -17,13 +17,13 @@ class TestModuleExports:
 
     def test_all_exports(self) -> None:
         """__all__ contains Tool and ToolRegistry."""
-        from madakit.tools import registry
+        from aiweave.tools import registry
 
         assert set(registry.__all__) == {"Tool", "ToolRegistry"}
 
     def test_classes_importable(self) -> None:
         """Tool and ToolRegistry can be imported from module."""
-        from madakit.tools.registry import Tool as T, ToolRegistry as TR
+        from aiweave.tools.registry import Tool as T, ToolRegistry as TR
 
         assert T is not None
         assert TR is not None

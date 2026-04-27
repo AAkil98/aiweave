@@ -1,6 +1,6 @@
 # Configuration
 
-madakit supports declarative configuration via YAML or JSON files with environment variable substitution.
+aiweave supports declarative configuration via YAML or JSON files with environment variable substitution.
 
 ## Quick Example
 
@@ -24,7 +24,7 @@ middleware:
 ```
 
 ```python
-from madakit.config import ConfigLoader
+from aiweave.config import ConfigLoader
 
 loader = ConfigLoader()
 client = loader.from_yaml("config.yaml")
@@ -184,7 +184,7 @@ Use different configs per environment:
 
 ```python
 import os
-from madakit.config import ConfigLoader
+from aiweave.config import ConfigLoader
 
 env = os.getenv("ENV", "development")
 config_file = f"config.{env}.yaml"

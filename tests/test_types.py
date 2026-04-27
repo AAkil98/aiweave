@@ -1,4 +1,4 @@
-"""Tests for madakit._types.
+"""Tests for aiweave._types.
 
 Covers all five public dataclasses (Attachment, AgentRequest, AgentResponse,
 StreamChunk, TrackingStats): construction, defaults, the total_tokens property,
@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import dataclasses
 
-from madakit._types import (
+from aiweave._types import (
     AgentRequest,
     AgentResponse,
     Attachment,

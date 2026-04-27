@@ -23,10 +23,10 @@ import json
 import httpx
 import pytest
 
-from madakit._errors import ProviderError
-from madakit._types import AgentRequest, AgentResponse, Attachment
-from madakit.providers._http_base import HttpAgentClient
-from madakit.providers.cloud.gemini import GeminiClient
+from aiweave._errors import ProviderError
+from aiweave._types import AgentRequest, AgentResponse, Attachment
+from aiweave.providers._http_base import HttpAgentClient
+from aiweave.providers.cloud.gemini import GeminiClient
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -110,13 +110,13 @@ class TestModuleExports:
 
     def test_gemini_client_in_all(self) -> None:
         """GeminiClient is listed in __all__."""
-        from madakit.providers.cloud import gemini
+        from aiweave.providers.cloud import gemini
 
         assert "GeminiClient" in gemini.__all__
 
     def test_gemini_client_importable(self) -> None:
         """GeminiClient can be imported directly from its module."""
-        from madakit.providers.cloud.gemini import GeminiClient as GC
+        from aiweave.providers.cloud.gemini import GeminiClient as GC
 
         assert GC is GeminiClient
 

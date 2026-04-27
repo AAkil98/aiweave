@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from madakit.cli.migrate import (
+from aiweave.cli.migrate import (
     migrate_langchain,
     convert_config,
     check_compatibility,
@@ -27,7 +27,7 @@ class TestMigrateLangChain:
 
         result = migrate_langchain(code)
 
-        assert "from madakit.providers.cloud.OpenAI import OpenAIClient" in result
+        assert "from aiweave.providers.cloud.OpenAI import OpenAIClient" in result
 
     def test_migrate_instantiation(self) -> None:
         """migrate_langchain converts instantiation."""
@@ -52,7 +52,7 @@ class TestMigrateLangChain:
 
         result = migrate_langchain(code)
 
-        assert "from madakit._types import AgentRequest" in result
+        assert "from aiweave._types import AgentRequest" in result
 
     def test_migrate_llmchain_comment(self) -> None:
         """migrate_langchain adds TODO for LLMChain."""

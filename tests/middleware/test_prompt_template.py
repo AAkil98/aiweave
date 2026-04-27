@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import pytest
 
-from madakit._errors import MiddlewareError
-from madakit._types import AgentRequest, AgentResponse, StreamChunk
-from madakit.middleware.prompt_template import PromptTemplateMiddleware
+from aiweave._errors import MiddlewareError
+from aiweave._types import AgentRequest, AgentResponse, StreamChunk
+from aiweave.middleware.prompt_template import PromptTemplateMiddleware
 
 from helpers import MockProvider
 
@@ -20,13 +20,13 @@ class TestModuleExports:
 
     def test_all_exports(self) -> None:
         """__all__ contains only PromptTemplateMiddleware."""
-        from madakit.middleware import prompt_template
+        from aiweave.middleware import prompt_template
 
         assert prompt_template.__all__ == ["PromptTemplateMiddleware"]
 
     def test_middleware_importable(self) -> None:
         """PromptTemplateMiddleware can be imported from module."""
-        from madakit.middleware.prompt_template import (
+        from aiweave.middleware.prompt_template import (
             PromptTemplateMiddleware as PTM,
         )
 

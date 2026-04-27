@@ -1,9 +1,9 @@
 #!/bin/bash
-# Build script for madakit distribution
+# Build script for aiweave distribution
 
 set -e
 
-echo "Building madakit distribution packages..."
+echo "Building aiweave distribution packages..."
 
 # Clean previous builds
 rm -rf build/ dist/ *.egg-info

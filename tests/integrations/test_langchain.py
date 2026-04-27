@@ -1,6 +1,6 @@
 """Tests for LangChain integration.
 
-Covers MadaKitLLM wrapper with LangChain callbacks and streaming.
+Covers AIWeaveLLM wrapper with LangChain callbacks and streaming.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ except ImportError:
     LANGCHAIN_AVAILABLE = False
 
 if LANGCHAIN_AVAILABLE:
-    from madakit.integrations.langchain import MadaKitLLM
+    from aiweave.integrations.langchain import AIWeaveLLM
 
 from helpers import MockProvider
 
@@ -32,24 +32,24 @@ class TestModuleExports:
 
     def test_module_has_all(self) -> None:
         """Module exports __all__."""
-        from madakit.integrations import langchain
+        from aiweave.integrations import langchain
 
         assert hasattr(langchain, "__all__")
 
-    def test_all_contains_madakit_llm(self) -> None:
-        """__all__ contains MadaKitLLM."""
-        from madakit.integrations.langchain import __all__
+    def test_all_contains_aiweave_llm(self) -> None:
+        """__all__ contains AIWeaveLLM."""
+        from aiweave.integrations.langchain import __all__
 
-        assert "MadaKitLLM" in __all__
+        assert "AIWeaveLLM" in __all__
 
 
-class TestMadaKitLLMConstructor:
-    """Test MadaKitLLM constructor."""
+class TestAIWeaveLLMConstructor:
+    """Test AIWeaveLLM constructor."""
 
     def test_valid_constructor(self) -> None:
         """Constructor initializes with client."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         assert llm.client is client
         assert llm.system_prompt is None
@@ -59,7 +59,7 @@ class TestMadaKitLLMConstructor:
     def test_custom_parameters(self) -> None:
         """Constructor accepts custom parameters."""
         client = MockProvider()
-        llm = MadaKitLLM(
+        llm = AIWeaveLLM(
             client=client,
             system_prompt="You are helpful",
             max_tokens=512,
@@ -71,20 +71,20 @@ class TestMadaKitLLMConstructor:
         assert llm.temperature == 0.9
 
     def test_llm_type(self) -> None:
-        """_llm_type returns madakit identifier."""
+        """_llm_type returns aiweave identifier."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
-        assert llm._llm_type == "madakit"
+        assert llm._llm_type == "aiweave"
 
 
-class TestMadaKitLLMCalls:
-    """Test MadaKitLLM call methods."""
+class TestAIWeaveLLMCalls:
+    """Test AIWeaveLLM call methods."""
 
     def test_sync_call_raises(self) -> None:
         """Synchronous _call raises NotImplementedError."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         with pytest.raises(NotImplementedError, match="async usage"):
             llm._call("Hello")
@@ -93,7 +93,7 @@ class TestMadaKitLLMCalls:
     async def test_async_call(self) -> None:
         """Async _acall delegates to client."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         response = await llm._acall("Hello")
 
@@ -103,7 +103,7 @@ class TestMadaKitLLMCalls:
     async def test_async_call_with_system_prompt(self) -> None:
         """Async _acall includes system prompt."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client, system_prompt="Be concise")
+        llm = AIWeaveLLM(client=client, system_prompt="Be concise")
 
         response = await llm._acall("What is AI?")
 
@@ -114,7 +114,7 @@ class TestMadaKitLLMCalls:
     async def test_async_call_with_stop(self) -> None:
         """Async _acall passes stop sequences."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         response = await llm._acall("Hello", stop=["END"])
 
@@ -124,20 +124,20 @@ class TestMadaKitLLMCalls:
     async def test_async_call_error_propagation(self) -> None:
         """Async _acall propagates errors."""
         client = MockProvider(fail_on_request=True)
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         with pytest.raises(RuntimeError, match="Mock provider error"):
             await llm._acall("Hello")
 
 
-class TestMadaKitLLMStreaming:
-    """Test MadaKitLLM streaming."""
+class TestAIWeaveLLMStreaming:
+    """Test AIWeaveLLM streaming."""
 
     @pytest.mark.asyncio
     async def test_stream_yields_chunks(self) -> None:
         """_astream yields text chunks."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         chunks = []
         async for chunk in llm._astream("Hello"):
@@ -150,7 +150,7 @@ class TestMadaKitLLMStreaming:
     async def test_stream_concatenates_correctly(self) -> None:
         """_astream chunks concatenate to full response."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         chunks = []
         async for chunk in llm._astream("Test"):
@@ -163,14 +163,14 @@ class TestMadaKitLLMStreaming:
     async def test_stream_error_propagation(self) -> None:
         """_astream propagates errors."""
         client = MockProvider(fail_on_stream=True)
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         with pytest.raises(RuntimeError, match="Mock stream error"):
             async for _ in llm._astream("Hello"):
                 pass
 
 
-class TestMadaKitLLMCallbacks:
+class TestAIWeaveLLMCallbacks:
     """Test callback integration."""
 
     @pytest.mark.asyncio
@@ -193,7 +193,7 @@ class TestMadaKitLLMCallbacks:
                 self.tokens.append(token)
 
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
         callback = TestCallback()
 
         # Create a simple chain
@@ -217,7 +217,7 @@ class TestMadaKitLLMCallbacks:
                 self.token_count += 1
 
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
         counter = TokenCounter()
 
         chunks = []
@@ -228,14 +228,14 @@ class TestMadaKitLLMCallbacks:
         assert len(chunks) > 0
 
 
-class TestMadaKitLLMIntegration:
+class TestAIWeaveLLMIntegration:
     """Integration tests with LangChain."""
 
     @pytest.mark.asyncio
     async def test_simple_chain(self) -> None:
-        """Simple LangChain chain works with MadaKitLLM."""
+        """Simple LangChain chain works with AIWeaveLLM."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         prompt = PromptTemplate(input_variables=["question"], template="{question}")
         chain = LLMChain(llm=llm, prompt=prompt)
@@ -249,7 +249,7 @@ class TestMadaKitLLMIntegration:
     async def test_multiple_calls(self) -> None:
         """Multiple chain calls work correctly."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client)
+        llm = AIWeaveLLM(client=client)
 
         prompt = PromptTemplate(input_variables=["input"], template="{input}")
         chain = LLMChain(llm=llm, prompt=prompt)
@@ -264,7 +264,7 @@ class TestMadaKitLLMIntegration:
     async def test_chain_with_system_prompt(self) -> None:
         """Chain with system prompt works."""
         client = MockProvider()
-        llm = MadaKitLLM(client=client, system_prompt="Be brief")
+        llm = AIWeaveLLM(client=client, system_prompt="Be brief")
 
         prompt = PromptTemplate(input_variables=["query"], template="{query}")
         chain = LLMChain(llm=llm, prompt=prompt)

@@ -17,11 +17,11 @@ import json
 import httpx
 import pytest
 
-from madakit._errors import ProviderError
-from madakit._types import AgentRequest, AgentResponse, Attachment, StreamChunk
-from madakit.providers._http_base import HttpAgentClient
-from madakit.providers._openai_compat import OpenAICompatMixin
-from madakit.providers.local_server.ollama import OllamaClient
+from aiweave._errors import ProviderError
+from aiweave._types import AgentRequest, AgentResponse, Attachment, StreamChunk
+from aiweave.providers._http_base import HttpAgentClient
+from aiweave.providers._openai_compat import OpenAICompatMixin
+from aiweave.providers.local_server.ollama import OllamaClient
 
 
 # ---------------------------------------------------------------------------
@@ -34,13 +34,13 @@ class TestModuleExports:
 
     def test_ollama_client_in_all(self) -> None:
         """OllamaClient is listed in __all__."""
-        from madakit.providers.local_server import ollama
+        from aiweave.providers.local_server import ollama
 
         assert "OllamaClient" in ollama.__all__
 
     def test_ollama_client_importable(self) -> None:
         """OllamaClient can be imported directly from its module."""
-        from madakit.providers.local_server.ollama import OllamaClient as OC
+        from aiweave.providers.local_server.ollama import OllamaClient as OC
 
         assert OC is OllamaClient
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from helpers import MockProvider
-from madakit import (
+from aiweave import (
     AgentRequest,
     AgentResponse,
     CachingMiddleware,
@@ -14,7 +14,7 @@ from madakit import (
     RetryMiddleware,
     TrackingMiddleware,
 )
-from madakit._errors import ProviderError
+from aiweave._errors import ProviderError
 
 
 def _build_stack(
@@ -103,7 +103,7 @@ class TestErrorPropagation:
         provider = MockProvider(errors=errors)
         tracking, stack = _build_stack(provider)
 
-        from madakit._errors import CircuitOpenError, RetryExhaustedError
+        from aiweave._errors import CircuitOpenError, RetryExhaustedError
 
         failures = 0
         for _ in range(10):

@@ -16,7 +16,7 @@ except ImportError:
     FLASK_AVAILABLE = False
 
 if FLASK_AVAILABLE:
-    from madakit.integrations.flask import MadaKit, stream_response
+    from aiweave.integrations.flask import AIWeave, stream_response
 
 from helpers import MockProvider
 
@@ -30,72 +30,72 @@ class TestModuleExports:
 
     def test_module_has_all(self) -> None:
         """Module exports __all__."""
-        from madakit.integrations import flask
+        from aiweave.integrations import flask
 
         assert hasattr(flask, "__all__")
 
-    def test_all_contains_madakit(self) -> None:
-        """__all__ contains MadaKit."""
-        from madakit.integrations.flask import __all__
+    def test_all_contains_aiweave(self) -> None:
+        """__all__ contains AIWeave."""
+        from aiweave.integrations.flask import __all__
 
-        assert "MadaKit" in __all__
+        assert "AIWeave" in __all__
 
     def test_all_contains_stream_response(self) -> None:
         """__all__ contains stream_response."""
-        from madakit.integrations.flask import __all__
+        from aiweave.integrations.flask import __all__
 
         assert "stream_response" in __all__
 
 
-class TestMadaKitExtension:
-    """Test MadaKit Flask extension."""
+class TestAIWeaveExtension:
+    """Test AIWeave Flask extension."""
 
     def test_init_with_app(self) -> None:
         """Extension initializes with app."""
         app = Flask(__name__)
         client = MockProvider()
-        madakit = MadaKit(app, client=client)
+        aiweave = AIWeave(app, client=client)
 
-        assert "MADAKIT_CLIENT" in app.config
-        assert app.config["MADAKIT_CLIENT"] is client
+        assert "AIWEAVE_CLIENT" in app.config
+        assert app.config["AIWEAVE_CLIENT"] is client
 
     def test_init_app_later(self) -> None:
         """Extension can use init_app pattern."""
         app = Flask(__name__)
         client = MockProvider()
-        madakit = MadaKit()
-        madakit.init_app(app, client=client)
+        aiweave = AIWeave()
+        aiweave.init_app(app, client=client)
 
-        assert "MADAKIT_CLIENT" in app.config
+        assert "AIWEAVE_CLIENT" in app.config
 
     def test_custom_config_key(self) -> None:
         """Extension supports custom config key."""
         app = Flask(__name__)
         client = MockProvider()
-        madakit = MadaKit(app, client=client, config_key="MY_CLIENT")
+        aiweave = AIWeave(app, client=client, config_key="MY_CLIENT")
 
         assert "MY_CLIENT" in app.config
-        assert madakit.config_key == "MY_CLIENT"
+        assert aiweave.config_key == "MY_CLIENT"
 
     def test_client_property(self) -> None:
         """client property retrieves from app config."""
         app = Flask(__name__)
         client = MockProvider()
-        madakit = MadaKit(app, client=client)
+        aiweave = AIWeave(app, client=client)
 
         with app.app_context():
-            retrieved = madakit.client
+            retrieved = aiweave.client
             assert retrieved is client
 
     def test_client_property_raises_when_not_configured(self) -> None:
         """client property raises when not configured."""
         app = Flask(__name__)
-        madakit = MadaKit()
-        madakit.config_key = "MADAKIT_CLIENT"
+        aiweave = AIWeave()
+        aiweave.config_key = "AIWEAVE_CLIENT"
 
         with app.app_context():
             with pytest.raises(ValueError, match="not configured"):
-                _ = madakit.client
+                _ = aiweave.client
 
 
 class TestStreamResponse:
@@ -104,7 +104,7 @@ class TestStreamResponse:
     def test_stream_response_creates_response(self) -> None:
         """stream_response creates Flask Response."""
         client = MockProvider()
-        from madakit._types import AgentRequest
+        from aiweave._types import AgentRequest
 
         request = AgentRequest(prompt="Hello")
         response = stream_response(client, request)
@@ -114,7 +114,7 @@ class TestStreamResponse:
     def test_stream_response_is_generator(self) -> None:
         """stream_response returns generator response."""
         client = MockProvider()
-        from madakit._types import AgentRequest
+        from aiweave._types import AgentRequest
 
         request = AgentRequest(prompt="Test")
         response = stream_response(client, request)
@@ -130,11 +130,11 @@ class TestFlaskIntegration:
         """Extension works in Flask route."""
         app = Flask(__name__)
         client = MockProvider()
-        madakit = MadaKit(app, client=client)
+        aiweave = AIWeave(app, client=client)
 
         @app.route("/test")
         def test_route():
-            c = madakit.client
+            c = aiweave.client
             return {"client_type": type(c).__name__}
 
         test_client = app.test_client()
@@ -148,7 +148,7 @@ class TestFlaskIntegration:
         """Multiple routes can access same extension."""
         app = Flask(__name__)
         client = MockProvider()
-        madakit = MadaKit(app, client=client)
+        aiweave = AIWeave(app, client=client)
 
         @app.route("/route1")
         def route1():

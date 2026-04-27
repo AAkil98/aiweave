@@ -1,12 +1,12 @@
-# madakit
+# aiweave
 
 **Composable AI client library — cloud, local, and native providers behind one async interface, layered with middleware.**
 
 ---
 
-## What is madakit?
+## What is aiweave?
 
-madakit is a Python library that provides a unified, composable interface for working with AI providers. Whether you're using OpenAI, Anthropic, local models via Ollama, or running inference with Transformers, madakit gives you:
+aiweave is a Python library that provides a unified, composable interface for working with AI providers. Whether you're using OpenAI, Anthropic, local models via Ollama, or running inference with Transformers, aiweave gives you:
 
 - **One interface** — `BaseAgentClient` ABC that all providers implement
 - **Zero core dependencies** — types, errors, and middleware use only stdlib
@@ -45,9 +45,9 @@ Enhance any provider with production-ready middleware:
 ## Quick Example
 
 ```python
-from madakit import AgentRequest
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.middleware import RetryMiddleware, CachingMiddleware
+from aiweave import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.middleware import RetryMiddleware, CachingMiddleware
 
 # Create provider
 provider = OpenAIClient(api_key="sk-...")
@@ -71,22 +71,22 @@ print(response.content)
 
 ```bash
 # Core library (zero dependencies)
-pip install madakit
+pip install aiweave
 
 # With cloud providers
-pip install madakit[cloud]
+pip install aiweave[cloud]
 
 # With local server providers
-pip install madakit[local]
+pip install aiweave[local]
 
 # With native providers (Transformers, llama.cpp)
-pip install madakit[native]
+pip install aiweave[native]
 
 # Everything
-pip install madakit[all]
+pip install aiweave[all]
 ```
 
-## Why madakit?
+## Why aiweave?
 
 ### Provider Agnostic
 
@@ -94,9 +94,9 @@ Switch between OpenAI, Anthropic, local models, and more without changing your c
 
 ```python
 # Same interface for all providers
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.providers.cloud.anthropic import AnthropicClient
-from madakit.providers.local_server.ollama import OllamaClient
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.providers.cloud.anthropic import AnthropicClient
+from aiweave.providers.local_server.ollama import OllamaClient
 
 # All implement BaseAgentClient
 clients = [
@@ -114,7 +114,7 @@ for client in clients:
 Stack middleware to build exactly the behavior you need:
 
 ```python
-from madakit.middleware import (
+from aiweave.middleware import (
     LoggingMiddleware,
     TimeoutMiddleware,
     TrackingMiddleware,
@@ -174,10 +174,10 @@ client = LoggingMiddleware(
 
 ## Community
 
-- **GitHub:** [Madahub-dev/madakit](https://github.com/Madahub-dev/madakit)
-- **Issues:** [Report bugs or request features](https://github.com/Madahub-dev/madakit/issues)
+- **GitHub:** [AAkil98/aiweave](https://github.com/AAkil98/aiweave)
+- **Issues:** [Report bugs or request features](https://github.com/AAkil98/aiweave/issues)
 - **Contributing:** [Contribution guidelines](contributing.md)
 
 ## License
 
-madakit is licensed under the [MIT License](https://github.com/Madahub-dev/madakit/blob/main/LICENSE).
+aiweave is licensed under the [MIT License](https://github.com/AAkil98/aiweave/blob/main/LICENSE).

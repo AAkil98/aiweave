@@ -1,11 +1,11 @@
-"""End-to-end integration tests for mada-modelkit."""
+"""End-to-end integration tests for aiweave."""
 
 from __future__ import annotations
 
 import pytest
 
 from helpers import MockProvider
-from madakit import (
+from aiweave import (
     AgentRequest,
     AgentResponse,
     CachingMiddleware,
@@ -13,7 +13,7 @@ from madakit import (
     RetryMiddleware,
     TrackingMiddleware,
 )
-from madakit._errors import ProviderError
+from aiweave._errors import ProviderError
 
 
 class TestCloudE2EHappyPath:
@@ -55,7 +55,7 @@ class TestFallbackWithCircuitBreaker:
     """Circuit breaker triggers fallback recovery."""
 
     async def test_circuit_breaker_recovery(self) -> None:
-        from madakit._errors import RetryExhaustedError
+        from aiweave._errors import RetryExhaustedError
 
         provider = MockProvider(
             errors=[ProviderError("timeout", status_code=503)],

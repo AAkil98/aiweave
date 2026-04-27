@@ -1,4 +1,4 @@
-"""Tests for madakit._errors.
+"""Tests for aiweave._errors.
 
 Covers the full error hierarchy: AgentError base, ProviderError with
 optional status_code, MiddlewareError, CircuitOpenError, and
@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from madakit._errors import (
+from aiweave._errors import (
     AgentError,
     CircuitOpenError,
     MiddlewareError,

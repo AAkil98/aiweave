@@ -1,6 +1,6 @@
 # Tutorial & Cookbook
 
-Hands-on examples to get you started with **madakit**.
+Hands-on examples to get you started with **aiweave**.
 
 ---
 
@@ -19,15 +19,15 @@ Hands-on examples to get you started with **madakit**.
 ### Installation
 
 ```bash
-pip install madakit[all]
+pip install aiweave[all]
 ```
 
 ### Your First Request
 
 ```python
 import asyncio
-from madakit import AgentRequest
-from madakit.providers.cloud.openai import OpenAIClient
+from aiweave import AgentRequest
+from aiweave.providers.cloud.openai import OpenAIClient
 
 async def main():
     # Create client
@@ -88,7 +88,7 @@ Compilers translate.
 
 ```python
 async def multimodal_example():
-    from madakit import Attachment
+    from aiweave import Attachment
 
     # Read image
     with open("chart.png", "rb") as f:
@@ -107,7 +107,7 @@ async def multimodal_example():
     )
 
     # Use Claude (good for vision)
-    from madakit.providers.cloud.anthropic import AnthropicClient
+    from aiweave.providers.cloud.anthropic import AnthropicClient
     client = AnthropicClient(api_key="sk-ant-...")
 
     response = await client.send_request(request)
@@ -141,7 +141,7 @@ asyncio.run(system_prompt_example())
 ### Recipe 1: Resilient Client (Retry + Circuit Breaker)
 
 ```python
-from madakit import RetryMiddleware, CircuitBreakerMiddleware
+from aiweave import RetryMiddleware, CircuitBreakerMiddleware
 
 async def resilient_client():
     # Build resilient stack
@@ -171,7 +171,7 @@ asyncio.run(resilient_client())
 ### Recipe 2: Cached Client (Save Cost)
 
 ```python
-from madakit import CachingMiddleware
+from aiweave import CachingMiddleware
 
 async def cached_client():
     client = CachingMiddleware(
@@ -199,7 +199,7 @@ asyncio.run(cached_client())
 ### Recipe 3: Tracked Client (Monitor Usage)
 
 ```python
-from madakit import TrackingMiddleware
+from aiweave import TrackingMiddleware
 
 async def tracked_client():
     def cost_fn(response):
@@ -239,10 +239,10 @@ Avg latency: 234ms
 ### Recipe 4: Fallback Client (High Availability)
 
 ```python
-from madakit import FallbackMiddleware
-from madakit.providers.cloud.openai import OpenAIClient
-from madakit.providers.cloud.anthropic import AnthropicClient
-from madakit.providers.cloud.deepseek import DeepSeekClient
+from aiweave import FallbackMiddleware
+from aiweave.providers.cloud.openai import OpenAIClient
+from aiweave.providers.cloud.anthropic import AnthropicClient
+from aiweave.providers.cloud.deepseek import DeepSeekClient
 
 async def fallback_client():
     # Try OpenAI → Anthropic → DeepSeek
@@ -268,7 +268,7 @@ asyncio.run(fallback_client())
 ### Recipe 5: Complete Production Stack
 
 ```python
-from madakit import (
+from aiweave import (
     LoggingMiddleware,
     MetricsMiddleware,
     TimeoutMiddleware,
@@ -332,7 +332,7 @@ asyncio.run(production_stack())
 ### Pattern 1: Rate Limiting per User
 
 ```python
-from madakit import RateLimitMiddleware
+from aiweave import RateLimitMiddleware
 
 async def per_user_rate_limit():
     client = RateLimitMiddleware(
@@ -356,7 +356,7 @@ asyncio.run(per_user_rate_limit())
 ### Pattern 2: Budget Alerts
 
 ```python
-from madakit import CostControlMiddleware
+from aiweave import CostControlMiddleware
 
 async def budget_alerts():
     def cost_fn(response):
@@ -389,7 +389,7 @@ asyncio.run(budget_alerts())
 ### Pattern 3: A/B Testing
 
 ```python
-from madakit import ABTestMiddleware
+from aiweave import ABTestMiddleware
 
 async def ab_testing():
     # 50/50 split between gpt-4o-mini and gpt-4o
@@ -419,7 +419,7 @@ asyncio.run(ab_testing())
 ### Pattern 4: Content Filtering
 
 ```python
-from madakit import ContentFilterMiddleware
+from aiweave import ContentFilterMiddleware
 
 async def content_filtering():
     def safety_check(prompt):
@@ -450,7 +450,7 @@ asyncio.run(content_filtering())
 ### Pattern 5: Prompt Templates
 
 ```python
-from madakit import PromptTemplateMiddleware
+from aiweave import PromptTemplateMiddleware
 
 async def prompt_templates():
     client = PromptTemplateMiddleware(
@@ -484,7 +484,7 @@ asyncio.run(prompt_templates())
 ### Use Case 1: Multi-Provider Consensus
 
 ```python
-from madakit.middleware.consensus import ConsensusMiddleware
+from aiweave.middleware.consensus import ConsensusMiddleware
 
 async def consensus_voting():
     # Send to 3 providers, vote on result
@@ -509,8 +509,8 @@ asyncio.run(consensus_voting())
 ### Use Case 2: Tool Calling (Function Calling)
 
 ```python
-from madakit import FunctionCallingMiddleware
-from madakit.tools import ToolRegistry, Tool
+from aiweave import FunctionCallingMiddleware
+from aiweave.tools import ToolRegistry, Tool
 
 async def function_calling():
     # Define tools
@@ -568,7 +568,7 @@ The weather in Seattle is sunny, 72°F. 15 * 23 equals 345.
 ### Use Case 3: Multi-Step Workflow
 
 ```python
-from madakit.tools import Workflow, Step, WorkflowState
+from aiweave.tools import Workflow, Step, WorkflowState
 
 async def multi_step_workflow():
     # Step 1: Research
@@ -614,7 +614,7 @@ asyncio.run(multi_step_workflow())
 ### Use Case 4: Stream Aggregation (Racing)
 
 ```python
-from madakit.middleware.stream_aggregation import StreamAggregationMiddleware
+from aiweave.middleware.stream_aggregation import StreamAggregationMiddleware
 
 async def stream_race():
     # Race 3 providers, first response wins
@@ -646,10 +646,10 @@ import os
 async def environment_aware_client():
     # Use Ollama in dev, OpenAI in prod
     if os.getenv("ENV") == "production":
-        from madakit.providers.cloud.openai import OpenAIClient
+        from aiweave.providers.cloud.openai import OpenAIClient
         client = OpenAIClient(api_key=os.getenv("OPENAI_API_KEY"))
     else:
-        from madakit.providers.local_server.ollama import OllamaClient
+        from aiweave.providers.local_server.ollama import OllamaClient
         client = OllamaClient(model="llama3.2")
 
     # Same code works in both environments
@@ -663,7 +663,7 @@ asyncio.run(environment_aware_client())
 ### Use Case 6: Configuration-Driven Setup
 
 ```python
-from madakit.config import ConfigLoader
+from aiweave.config import ConfigLoader
 
 async def config_driven():
     # config.yaml defines entire stack
